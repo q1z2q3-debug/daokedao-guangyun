@@ -1,0 +1,292 @@
+# -*- coding: utf-8 -*-
+"""图一：纸本（1328×699），Pillow 分层手绘。"""
+"""（广韵版）
+画布 760×400，三倍超采（SS=3），落盘 resize 1328×699。
+五色：纸(245,238,222) 墨(52,48,44) 淡(118,112,102) 赭(164,92,48) 白(250,247,240)
+用法：python3 scripts/fig/scene.py [n...]
+"""
+import os, sys, random, math
+from PIL import Image, ImageDraw, ImageFont
+
+SERIF = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'
+SERIF_B = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
+W, H, SS = 760, 400, 3
+KW = 0.95
+PAPER = (245, 238, 222)
+INK = (52, 48, 44)
+FADE = (118, 112, 102)
+ZHE = (164, 92, 48)
+WHITE = (250, 247, 240)
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'assets', 'fig1')
+
+
+def canvas():
+    img = Image.new('RGB', (int(W * SS), int(H * SS)), PAPER)
+    d = ImageDraw.Draw(img)
+    rnd = random.Random(20261208)
+    for _ in range(int(9000 * KW)):
+        x, y = rnd.randrange(img.width), rnd.randrange(img.height)
+        c = rnd.randrange(18)
+        d.point((x, y), fill=(236 - c, 229 - c, 212 - c))
+    for _ in range(240):
+        x, y = rnd.randrange(img.width), rnd.randrange(img.height)
+        r = rnd.randrange(30, 130) * SS // 3
+        d.ellipse([x - r, y - r, x + r, y + r], outline=(238, 231, 214))
+    return img, d
+
+
+def P(x, y):
+    return (int(x * SS), int(y * SS))
+
+
+def ink(d, pts, w=2.2, col=INK, jit=0.7):
+    rnd = random.Random(hash(tuple(pts[:3])) % 99991)
+    for k in range(2):
+        pp = []
+        for (x, y) in pts:
+            pp.append(P(x + rnd.uniform(-jit, jit), y + rnd.uniform(-jit, jit)))
+        d.line(pp, fill=col, width=max(1, int(w * SS * 0.7)))
+
+
+def arc(d, cx, cy, r, a0, a1, w=2.0, col=INK):
+    d.arc([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS],
+          a0, a1, fill=col, width=max(1, int(w * SS * 0.7)))
+
+
+def line(d, x0, y0, x1, y1, w=1.8, col=INK):
+    d.line([P(x0, y0), P(x1, y1)], fill=col, width=max(1, int(w * SS * 0.7)))
+
+
+def box(d, x0, y0, x1, y1, w=1.8, col=INK):
+    ink(d, [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], w=w, col=col)
+
+
+def dot(d, x, y, r=3, col=ZHE):
+    d.ellipse([x * SS - r * SS, y * SS - r * SS, x * SS + r * SS, y * SS + r * SS], fill=col)
+
+
+def txt(d, x, y, s, size=22, col=INK, bold=False, anchor='mm'):
+    f = ImageFont.truetype(SERIF_B if bold else SERIF, int(size * SS))
+    d.text((x * SS, y * SS), s, font=f, fill=col, anchor=anchor)
+
+
+def caption(d, x, y, s, size=15, col=FADE):
+    f = ImageFont.truetype(SERIF, int(size * SS))
+    for i, ch in enumerate(s):
+        d.text((x * SS, (y + i * size * 1.12) * SS), ch, font=f, fill=col, anchor='mt')
+
+
+def seal(d, x, y, s=26):
+    d.rectangle([x * SS, y * SS, (x + s) * SS, (y + s) * SS], fill=ZHE)
+    f = ImageFont.truetype(SERIF, int(s * 0.62 * SS))
+    d.text(((x + s / 2) * SS, ((y + s * 0.28) * SS)), '潤', font=f, fill=PAPER, anchor='mm')
+    d.text(((x + s / 2) * SS, ((y + s * 0.74) * SS)), '澤', font=f, fill=PAPER, anchor='mm')
+
+
+# ---------- 场景 ----------
+
+def sc_qie(d):
+    """001 切：一枚韵简中分，上段为声，下段为韵，侧置一刀。"""
+    txt(d, 320, 26, '廣韻序例　反切　一音中分，上取聲，下取韻', 13, FADE)
+    # 简（竖长）
+    box(d, 268, 96, 372, 322, w=1.6)
+    line(d, 268, 168, 372, 168, w=2.4, col=ZHE)      # 切口
+    txt(d, 320, 130, '聲', 24, INK, True)
+    txt(d, 320, 226, '韻', 24, INK, True)
+    txt(d, 320, 286, '調', 18, FADE)
+    # 上下错位一丝，示两段可分
+    line(d, 372, 168, 392, 164, w=1.0, col=FADE)
+    line(d, 268, 168, 248, 172, w=1.0, col=FADE)
+    # 刀（右侧，简笔）
+    ink(d, [(468, 118), (498, 108), (514, 148), (504, 162), (486, 130), (468, 118)], w=1.4)
+    ink(d, [(504, 158), (520, 176)], w=1.6)
+    ink(d, [(490, 128), (506, 160)], w=0.7, col=FADE)
+    txt(d, 500, 184, '切', 15, ZHE)
+    # 两字注
+    txt(d, 176, 160, '上字取聲', 11, FADE)
+    txt(d, 176, 244, '下字取韻與調', 11, FADE)
+    ink(d, [(214, 168), (262, 172)], w=0.6, col=FADE)
+    ink(d, [(250, 250), (262, 246)], w=0.6, col=FADE)
+    txt(d, 320, 356, '徳紅切　得　東', 12, FADE)
+    caption(d, 692, 48, '廣韻序例　切')
+    seal(d, 690, 330)
+
+
+def sc_ershiba(d):
+    """002 上平二十八韵：二十八简自右而左，三群三种结。"""
+    txt(d, 250, 26, '廣韻卷一　上平聲　二十八韻　三群一線', 13, FADE)
+    full = ['東', '冬', '鍾', '江', '支', '脂', '之', '微', '魚', '虞', '模', '齊',
+            '佳', '皆', '灰', '咍', '真', '諄', '臻', '文', '欣', '元', '魂', '痕', '寒', '桓', '刪', '山']
+    x0, step, top, h = 618, 17.6, 76, 222
+    for i, nm in enumerate(full):
+        x = x0 - i * step
+        box(d, x - 7, top, x + 7, top + h, w=0.6, col=FADE)
+        # 结：I 群 0-3 小方，II 群 4-10 双圈，III 群 11-27 单圈
+        yb = top + h + 10
+        if i < 4:
+            line(d, x - 4, yb, x + 4, yb, w=1.0, col=ZHE)
+            line(d, x - 4, yb + 4, x + 4, yb + 4, w=1.0, col=ZHE)
+        elif i < 11:
+            arc(d, x, yb + 5, 4.2, 0, 360, w=0.9, col=ZHE)
+            arc(d, x, yb + 5, 1.8, 0, 360, w=0.7, col=ZHE)
+        else:
+            arc(d, x, yb + 5, 3.6, 0, 360, w=1.0, col=ZHE)
+    # 标首尾与三群
+    for i, nm in [(0, '東'), (3, '江'), (4, '支'), (10, '模'), (11, '齊'), (27, '山')]:
+        x = x0 - i * step
+        txt(d, x, top + 16, nm, 9, INK)
+    txt(d, 300, 334, '一結　東冬鍾江　｜　二結　支脂之微魚虞模　｜　三結　其餘十七', 11, FADE)
+    txt(d, 300, 360, '三群以結別之，非以聲類別之', 10, FADE)
+    caption(d, 692, 48, '廣韻卷一　二十八韻')
+    seal(d, 690, 330)
+
+
+def sc_jium(d):
+    """003 下平二十九韵之末：九枚收口小钟悬于一线。"""
+    txt(d, 320, 26, '廣韻卷二　下平聲　末九韻皆收 -m　鐘口皆收', 13, FADE)
+    m_rims = ['侵', '覃', '談', '鹽', '添', '咸', '銜', '嚴', '凡']
+    ink(d, [(110, 96), (650, 96)], w=1.2, col=FADE)
+    for i, nm in enumerate(m_rims):
+        x = 126 + i * 56
+        ink(d, [(x, 96), (x, 112)], w=0.8, col=FADE)
+        # 钟形：肩弧、身竖、口平
+        ink(d, [(x - 16, 158), (x - 12, 130), (x - 6, 116), (x + 6, 116), (x + 12, 130), (x + 16, 158)], w=1.5)
+        line(d, x - 16, 158, x + 16, 158, w=2.2, col=ZHE)   # 口沿
+        ink(d, [(x - 20, 162), (x + 20, 162)], w=1.0, col=FADE)
+        txt(d, x, 186, nm, 12, INK)
+        txt(d, x, 208, '-m', 10, FADE)
+    txt(d, 300, 250, '陽聲收鼻　入聲收塞　一 -m 對一 -p', 11, FADE)
+    # 下方示 -p 六韵
+    p_rimes = ['緝', '合', '盍', '葉', '怗', '洽', '狎', '業', '乏']
+    for i, nm in enumerate(p_rimes):
+        x = 126 + i * 56
+        box(d, x - 9, 292, x + 9, 320, w=0.8, col=FADE)
+        line(d, x - 9, 292, x + 9, 292, w=1.6, col=ZHE)
+        txt(d, x, 340, nm, 10, FADE)
+    caption(d, 692, 48, '廣韻卷二　收 -m 之韻')
+    seal(d, 690, 330)
+
+
+def sc_wushi(d):
+    """004 上声五十五韵：十一列五行的方格阵，末以两虚格示并合。"""
+    txt(d, 300, 26, '廣韻卷三　上聲五十五韻　平五十七而少其二', 13, FADE)
+    x0, y0, cw, chh, gx, gy = 132, 100, 25, 17, 7, 11
+    names = {0: '董', 3: '紙', 27: '獮', 54: '范'}
+    for k in range(55):
+        r, c = divmod(k, 11)
+        x = x0 + c * (cw + gx)
+        y = y0 + r * (chh + gy)
+        box(d, x, y, x + cw, y + chh, w=0.6, col=FADE)
+        if k in names:
+            txt(d, x + cw / 2, y + chh / 2 + 3, names[k], 8, INK)
+    # 两虚格：冬之上、臻之上
+    for (k, lab, tx) in [(1, '冬之上', 1), (19, '臻之上', 19)]:
+        x = 500 + (0 if k == 1 else 40)
+        box(d, x, 104 + (0 if k == 1 else 34), x + 46, 104 + (0 if k == 1 else 34) + 20, w=0.6, col=ZHE)
+        txt(d, x + 23, 118 + (0 if k == 1 else 34), lab, 9, ZHE)
+        r, c = divmod(tx, 11)
+        tx0 = x0 + c * (cw + gx) + cw
+        ty0 = y0 + r * (chh + gy) + chh / 2
+        line(d, x, 114 + (0 if k == 1 else 34), tx0, ty0, w=0.6, col=ZHE)
+    txt(d, 380, 300, '少二者：冬之上并入腫，臻之上并入隠', 11, FADE)
+    txt(d, 380, 326, '并入非漏，乃字少而附', 11, FADE)
+    txt(d, 380, 358, '五十五格具在，一格一韻', 10, FADE)
+    caption(d, 692, 48, '廣韻卷三　五十五韻')
+    seal(d, 690, 330)
+
+
+def sc_liushi(d):
+    """005 去声六十韵：瓦当圆纹，中央三门独高。"""
+    txt(d, 300, 26, '廣韻卷四　去聲六十韻　祭・泰・廢有去無平', 13, FADE)
+    cx, cy, r = 300, 210, 150
+    arc(d, cx, cy, r, 0, 360, w=1.4, col=ZHE)
+    arc(d, cx, cy, r - 16, 0, 360, w=0.8, col=FADE)
+    arc(d, cx, cy, r - 46, 0, 360, w=0.8, col=FADE)
+    # 六十道辐线，每 6 度一线
+    for k in range(60):
+        a = math.radians(k * 6)
+        line(d, cx + (r - 46) * math.cos(a), cy + (r - 46) * math.sin(a),
+             cx + r * math.cos(a), cy + r * math.sin(a), w=0.5, col=FADE)
+    # 中央三门
+    for i, nm in enumerate(['祭', '泰', '廢']):
+        x = cx - 44 + i * 44
+        box(d, x - 15, cy - 46, x + 15, cy + 30, w=1.4)   # 门高于纹
+        ink(d, [(x - 15, cy - 46), (x, cy - 62), (x + 15, cy - 46)], w=1.2)
+        txt(d, x, cy - 8, nm, 15, ZHE)
+        txt(d, x, cy + 52, '無平', 9, FADE)
+    txt(d, cx, cy + 116, '六十　多於平聲者三', 11, FADE)
+    txt(d, 480, 330, '有去必有平　此三韻解不通', 10, FADE)
+    caption(d, 692, 48, '廣韻卷四　六十韻')
+    seal(d, 690, 330)
+
+
+def sc_sanse(d):
+    """006 入声三十四韵：三列，三种塞尾，三样结。"""
+    txt(d, 300, 26, '廣韻卷五　入聲三十四韻　-k・-t・-p 三塞', 13, FADE)
+    cols = [('-k', '屋沃燭覺藥鐸陌麥昔錫職德', 120, 'square'),
+            ('-t', '質術櫛物迄月没曷末黠鎋屑薛', 340, 'diamond'),
+            ('-p', '緝合盍葉怗洽狎業乏', 560, 'round')]
+    for (lab, s, x, kn) in cols:
+        box(d, x - 20, 96, x + 20, 104 + len(s) * 11 + 10, w=0.9, col=FADE)
+        txt(d, x, 82, lab, 13, ZHE)
+        for i in range(len(s)):
+            y = 108 + i * 11
+            line(d, x - 13, y, x + 7, y, w=0.5, col=FADE)   # 字位小横
+            dot(d, x + 12, y, 1.2, FADE)
+        # 结
+        yb = 300
+        if kn == 'square':
+            box(d, x - 5, yb, x + 5, yb + 10, w=1.0, col=ZHE)
+        elif kn == 'diamond':
+            ink(d, [(x, yb), (x + 5, yb + 5), (x, yb + 10), (x - 5, yb + 5), (x, yb)], w=1.0, col=ZHE)
+        else:
+            arc(d, x, yb + 5, 5, 0, 360, w=1.2, col=ZHE)
+        txt(d, x, yb + 30, {'square': '一結', 'diamond': '二結', 'round': '三結'}[kn], 9, FADE)
+    txt(d, 300, 330, '陽聲鼻尾配入聲塞尾　-ng・-n・-m 各有其對', 11, FADE)
+    txt(d, 300, 358, '束之長短即韻之多少　十五・十四・九', 10, FADE)
+    caption(d, 692, 48, '廣韻卷五　三十四韻')
+    seal(d, 690, 330)
+
+
+def sc_jingwei(d):
+    """007 经纬：横为韵，纵为纽，交点落定一音。"""
+    txt(d, 300, 26, '廣韻附論　韻為經　紐為緯　一交而定一音', 13, FADE)
+    x0, y0, cw, ch = 340, 96, 46, 34
+    # 横线（韵目简写 6 条）
+    ys = ['東', '鍾', '支', '真', '先', '陽']
+    for i in range(6):
+        line(d, x0, y0 + i * ch, x0 + 5 * cw, y0 + i * ch, w=0.7, col=FADE)
+        txt(d, x0 - 22, y0 + i * ch + 4, ys[i], 11, INK)
+    # 纵线（纽简写 5 条）
+    ns = ['見', '端', '幫', '精', '影']
+    for j in range(5):
+        line(d, x0 + j * cw, y0, x0 + j * cw, y0 + 5 * ch, w=0.7, col=FADE)
+        txt(d, x0 + j * cw, y0 - 10, ns[j], 11, INK)
+    # 交点
+    for i in range(6):
+        for j in range(5):
+            dot(d, x0 + j * cw, y0 + i * ch, 2.0, ZHE)
+    dot(d, x0 + 0 * cw, y0 + 0 * ch, 4.2, ZHE)
+    txt(d, x0 + 18, y0 - 6, '一交', 9, ZHE)
+    txt(d, 300, 330, '左為紐　上為韻　交點即小韻之首', 11, FADE)
+    txt(d, 300, 358, '徳紅切　上字歸端　下字歸東', 10, FADE)
+    caption(d, 692, 48, '廣韻附論　經與緯')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei}
+
+
+def build(n):
+    img, d = canvas()
+    SCENES[n](d)
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, '%03da-tu1.jpg' % n)
+    img.resize((1328, 699), Image.LANCZOS).save(p, quality=92)
+    print('fig1', n, '->', p)
+
+
+if __name__ == '__main__':
+    ns = [int(a) for a in sys.argv[1:]] or sorted(SCENES)
+    for n in ns:
+        build(n)

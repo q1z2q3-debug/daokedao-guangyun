@@ -1,0 +1,222 @@
+# -*- coding: utf-8 -*-
+"""图二（广韵）：义理 SVG，viewBox 760×400，纸墨五色，一图一断语。
+用法：python3 scripts/fig/fig2.py [n...]
+"""
+import os, sys
+
+PAPER = '#F5EEDE'
+INK = '#34302C'
+FADE = '#766C62'
+ZHE = '#A45C30'
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'assets', 'fig2')
+
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;')
+
+
+def T(x, y, s, size=18, col=INK, anchor='start', bold=False):
+    w = ' font-weight="700"' if bold else ''
+    return ('<text x="%d" y="%d" font-size="%d" fill="%s" text-anchor="%s"%s>%s</text>'
+            % (x, y, size, col, anchor, w, esc(s)))
+
+
+def R(x, y, w, h, sw=1.4, col=INK):
+    return '<rect x="%d" y="%d" width="%d" height="%d" fill="none" stroke="%s" stroke-width="%s"/>' % (x, y, w, h, col, sw)
+
+
+def L(x1, y1, x2, y2, sw=1.2, col=FADE, dash=None):
+    d = ' stroke-dasharray="%s"' % dash if dash else ''
+    return '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="%s"%s/>' % (x1, y1, x2, y2, col, sw, d)
+
+
+def DOT(x, y, r=3, col=ZHE):
+    return '<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (x, y, r, col)
+
+
+def arrow(x1, y1, x2, y2, col=FADE, sw=1.2):
+    return L(x1, y1, x2, y2, sw, col) + '<path d="M%d,%d l-7,-3 l0,6 z" fill="%s"/>' % (x2, y2, col)
+
+
+def frame():
+    out = ['<rect x="0" y="0" width="760" height="400" fill="%s"/>' % PAPER]
+    out.append(R(30, 20, 700, 360, 1.2, ZHE))
+    out.append(R(38, 28, 684, 344, 0.6, ZHE))
+    return out
+
+
+def title_block(t):
+    y = 62
+    parts = []
+    for ch in t:
+        parts.append(T(700, y, ch, 17, FADE, 'middle'))
+        y += 21
+    return [''.join(parts)], y
+
+
+def concl(y, s):
+    return [L(120, y - 8, 640, y - 8, 0.6, ZHE), T(380, y + 22, s, 19, ZHE, 'middle', True)]
+
+
+def seal():
+    return ('<rect x="672" y="322" width="26" height="26" fill="%s"/>'
+            '<text x="685" y="336" font-size="11" fill="%s" text-anchor="middle">潤</text>'
+            '<text x="685" y="347" font-size="11" fill="%s" text-anchor="middle">澤</text>' % (ZHE, PAPER, PAPER))
+
+
+# ---------- 帧 ----------
+
+def f1():
+    """001 切：一音中分，上声下韵。"""
+    s, _ = title_block('廣韻序例　一音中分')
+    s += [R(300, 62, 160, 100, 1.6), T(380, 104, '聲', 24, INK, 'middle', True)]
+    s += [R(300, 162, 160, 100, 1.6), T(380, 204, '韻', 24, INK, 'middle', True)]
+    s += [L(286, 162, 480, 162, 2.0, ZHE), T(516, 158, '一刀', 12, ZHE, 'middle')]
+    s += [T(600, 96, '上字取聲', 11, FADE, 'middle'), L(474, 92, 592, 92, 0.6, FADE)]
+    s += [T(600, 212, '下字取韻與調', 11, FADE, 'middle'), L(474, 208, 580, 208, 0.6, FADE)]
+    s += [T(380, 322, '徳紅切　上聲得「徳」　下韻得「紅」與平', 11, FADE, 'middle')]
+    s += concl(344, '韻者，非音之謂，乃類之謂')
+    s += [seal()]
+    return s
+
+
+def f2():
+    """002 上平：三群之界，二十八格。"""
+    s, _ = title_block('廣韻卷一　三群一線')
+    names = [('東', 0), ('冬', 1), ('鍾', 2), ('江', 3), ('支', 4), ('脂', 5), ('之', 6), ('微', 7),
+             ('魚', 8), ('虞', 9), ('模', 10), ('齊', 11), ('山', 27)]
+    for i in range(28):
+        x = 74 + i * 21
+        s += [R(x, 96, 18, 34, 0.6, FADE)]
+    bounds = [(0, 4, '一'), (4, 11, '二'), (11, 28, '三')]
+    for (a, b, lab) in bounds:
+        x0 = 74 + a * 21 - 4
+        x1 = 74 + b * 21 - 3
+        s += [L(x0, 140, x1, 140, 1.6, ZHE), T((x0 + x1) / 2, 158, lab + '群', 11, ZHE, 'middle')]
+    for (nm, i) in names:
+        x = 74 + i * 21 + 9
+        s += [T(x, 118, nm, 9, INK, 'middle')]
+    s += [T(380, 210, '東冬鍾江　/　支脂之微魚虞模　/　齊以下十七', 12, FADE, 'middle')]
+    s += [T(380, 240, '三群以音相近而合，非同音；同用則以押韻許可而合', 11, FADE, 'middle')]
+    s += [T(380, 272, '界在許可，不在聲音', 12, ZHE, 'middle', True)]
+    s += concl(344, '上平者，非上之謂，乃卷次之謂')
+    s += [seal()]
+    return s
+
+
+def f3():
+    """003 下平：九韵收 -m，与 -p 相配。"""
+    s, _ = title_block('廣韻卷二　一聲兩函')
+    mr = ['侵', '覃', '談', '鹽', '添', '咸', '銜', '嚴', '凡']
+    pr = ['緝', '合', '盍', '葉', '怗', '洽', '狎', '業', '乏']
+    for i, nm in enumerate(mr):
+        x = 120 + i * 62
+        s += [R(x - 22, 92, 44, 30, 1.0, FADE), T(x, 112, nm, 13, INK, 'middle'), T(x, 136, '-m', 9, FADE, 'middle')]
+        s += [R(x - 22, 214, 44, 30, 1.0, FADE), T(x, 234, pr[i], 13, INK, 'middle'), T(x, 258, '-p', 9, FADE, 'middle')]
+        s += [L(x, 122, x, 214, 0.6, ZHE)]
+    s += [T(380, 296, '陽聲鼻收，入聲塞收；尾不同而腹同', 11, FADE, 'middle')]
+    s += [T(380, 322, '平剖為二卷，非兩調；裝不下而已', 10, FADE, 'middle')]
+    s += concl(344, '下平者，一聲之兩函，非兩聲也')
+    s += [seal()]
+    return s
+
+
+def f4():
+    """004 上声：转而上收。"""
+    s, _ = title_block('廣韻卷三　轉而上收')
+    s += ['<path d="M150,280 C260,268 350,180 380,140" fill="none" stroke="%s" stroke-width="2"/>' % INK]
+    s += ['<path d="M380,140 C400,120 410,110 396,104" fill="none" stroke="%s" stroke-width="2"/>' % ZHE]
+    s += [DOT(380, 140, 4), DOT(150, 280, 3, FADE)]
+    s += [T(150, 302, '平', 13, FADE, 'middle'), T(396, 96, '上', 13, ZHE, 'middle')]
+    s += [T(260, 300, '聲至平而轉，故曰上；上者，上也，其聲高而短', 11, FADE, 'middle')]
+    # 四声相配示例
+    for i, (nm, lab) in enumerate([('東', '平'), ('董', '上'), ('送', '去'), ('屋', '入')]):
+        x = 420 + i * 58
+        s += [R(x - 22, 150, 44, 44, 1.0, FADE), T(x, 178, nm, 15, INK, 'middle'), T(x, 208, lab, 9, FADE, 'middle')]
+        if i < 3:
+            s += [L(x + 22, 172, x + 44, 172, 0.8, ZHE)]
+    s += [T(516, 236, '一韻四聲　聲轉而義隨', 10, FADE, 'middle')]
+    s += [T(380, 322, '上聲字少於平聲　以其多變入去聲，韻書仍守舊讀', 11, FADE, 'middle')]
+    s += concl(344, '上聲者，非升之謂，乃轉之謂也')
+    s += [seal()]
+    return s
+
+
+def f5():
+    """005 去声：自高而降，远送。"""
+    s, _ = title_block('廣韻卷四　遠送其字')
+    s += ['<path d="M150,120 C300,124 440,150 560,246" fill="none" stroke="%s" stroke-width="2"/>' % INK]
+    s += [DOT(150, 120, 3, FADE), DOT(560, 246, 4)]
+    s += [T(150, 100, '平', 12, FADE, 'middle'), T(560, 276, '去', 12, ZHE, 'middle')]
+    s += [T(360, 120, '聲自高而降', 11, FADE, 'middle')]
+    # 三门独高
+    for i, nm in enumerate(['祭', '泰', '廢']):
+        x = 150 + i * 60
+        s += [R(x - 20, 220, 40, 70, 1.2, ZHE), T(x, 258, nm, 14, ZHE, 'middle'), T(x, 306, '無平', 9, FADE, 'middle')]
+    s += [T(196, 300, '有去必有平　此三解不通', 10, FADE, 'middle')]
+    s += [T(600, 300, '六十一格，獨此三格無所從來', 10, FADE, 'middle')]
+    s += concl(344, '去聲者，非去之謂，乃送之謂也')
+    s += [seal()]
+    return s
+
+
+def f6():
+    """006 入声：以塞收。"""
+    s, _ = title_block('廣韻卷五　以塞收聲')
+    s += ['<path d="M176,152 L184,116 L256,116 L264,152 Q220,182 176,152" fill="none" stroke="%s" stroke-width="1.6"/>' % INK]
+    s += [R(206, 100, 28, 18, 1.2, ZHE), T(220, 148, '塞', 11, ZHE, 'middle')]
+    s += [T(220, 204, '一塞而聲止', 11, FADE, 'middle')]
+    for i, (lab, n) in enumerate([('-k', 8), ('-t', 7), ('-p', 5)]):
+        x = 380 + i * 92
+        for k in range(n):
+            y = 108 + k * 15
+            s += [L(x - 12, y, x + 2, y, 0.5, FADE), DOT(x + 9, y, 1.6)]
+        s += [T(x, 88, lab, 12, ZHE, 'middle')]
+    s += [T(500, 268, '三尾配三陽聲', 11, FADE, 'middle')]
+    s += [T(320, 300, '-k 配 -ng　　-t 配 -n　　-p 配 -m', 12, INK, 'middle')]
+    s += [T(320, 326, '無配者，陰聲韻也', 10, FADE, 'middle')]
+    s += concl(344, '入聲者，非入之謂，乃塞之謂也')
+    s += [seal()]
+    return s
+
+
+def f7():
+    """007 经纬：韵横纽纵，交而定音。"""
+    s, _ = title_block('廣韻附論　經與緯')
+    x0, y0, cw, ch = 260, 104, 56, 34
+    ys = ['東', '鍾', '支', '真', '先', '陽']
+    ns = ['見', '端', '幫', '精', '影']
+    for i in range(6):
+        s += [L(x0, y0 + i * ch, x0 + 4 * cw, y0 + i * ch, 0.7)]
+        s += [T(x0 - 24, y0 + i * ch + 4, ys[i], 12, INK, 'middle')]
+    for j in range(5):
+        s += [L(x0 + j * cw, y0, x0 + j * cw, y0 + 5 * ch, 0.7)]
+        s += [T(x0 + j * cw, y0 - 10, ns[j], 12, INK, 'middle')]
+    for i in range(6):
+        for j in range(5):
+            s += [DOT(x0 + j * cw, y0 + i * ch, 1.8, FADE)]
+    s += [DOT(x0, y0, 5, ZHE), T(x0 - 14, y0 + 20, '小韻之首', 9, ZHE, 'end')]
+    s += [T(380, 320, '横為二百六韻　縱為三十六字母　一交即一音', 11, FADE, 'middle')]
+    s += concl(344, '韻者經，紐者緯；一經一緯，交而後有音')
+    s += [seal()]
+    return s
+
+
+FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7}
+
+
+def build(n):
+    body = frame() + FIGS[n]()
+    svg = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400">'
+           + ''.join(body) + '</svg>')
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, '%03d.svg' % n)
+    open(p, 'w', encoding='utf-8').write(svg)
+    print('fig2', n, '->', p)
+
+
+if __name__ == '__main__':
+    ns = [int(a) for a in sys.argv[1:]] or sorted(FIGS)
+    for n in ns:
+        build(n)
