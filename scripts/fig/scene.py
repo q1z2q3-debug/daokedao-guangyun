@@ -501,7 +501,33 @@ def sc_yu(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu}
+def sc_yu2(d):
+    """017 虞第十：二十七户，与模同用。"""
+    txt(d, 300, 26, '廣韻卷一　虞第十　模同用　一韻二十七小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    counts = [10, 2, 6, 4, 3, 4, 5, 6, 5, 2, 12, 4, 4, 10, 4, 4, 5, 3, 3, 4, 3, 3, 5, 4, 14, 2, 2]
+    labs = {0: '虞', 10: '殊', 24: '拘'}
+    for i, c in enumerate(counts):
+        col, row = i % 6, i // 6
+        cx, cy = 124 + col * 52, 108 + row * 38
+        r = 4 + math.sqrt(c) * 2.9
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 9, ZHE, True)
+    for (x, lab) in ((490, '虞'), (580, '模')):
+        box(d, x - 26, 110, x + 26, 170, w=1.0, col=FADE)
+        txt(d, x, 140, lab, 14, INK, True)
+    ink(d, [(516, 140), (554, 140)], w=1.2, col=ZHE)
+    txt(d, 535, 106, '同用', 9, ZHE)
+    txt(d, 535, 196, '虞模通押', 9, FADE)
+    txt(d, 535, 224, '皆合口', 9, FADE)
+    txt(d, 300, 326, '虞 10、芻 2、無 6、于 4、衢 4、儒 5、須 6、殊 12、朱 10、拘 14 ……', 11, FADE)
+    txt(d, 300, 354, '二十七戶；合口三等，字多雅言', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　虞第十')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2}
 
 
 def build(n):
