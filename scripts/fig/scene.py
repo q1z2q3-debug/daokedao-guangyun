@@ -1399,7 +1399,53 @@ def sc_you18(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18}
+def sc_hou19(d):
+    """053 侯第十九（下平）：十五户，裒九・侯七。"""
+    txt(d, 300, 26, '廣韻卷二　侯第十九（下平）　尤同用　一韻十五小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(7, '侯'), (3, '謳'), (4, '羺'), (4, '樓'), (3, '涑'), (2, '齁'), (5, '婁'),
+            (4, '偷'), (3, '頭'), (1, '齵'), (2, '鉤'), (3, '兜'), (3, '㔌'), (9, '裒'), (1, '呣')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 152 + col * 94, 116 + row * 62
+        r = 6 + math.sqrt(c) * 4.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('侯', '裒') else FADE, width=1)
+        txt(d, cx, cy, lab, 9, ZHE)
+    txt(d, 572, 116, '裒 9、侯 7', 10, ZHE, anchor='lm')
+    txt(d, 572, 142, '婁 5、羺 4、樓 4、偷 4', 9, FADE, anchor='lm')
+    txt(d, 572, 168, '餘戶一至三字', 9, FADE, anchor='lm')
+    txt(d, 572, 196, '十五戶，一等', 9, INK, anchor='lm')
+    txt(d, 572, 222, '開口為主', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '侯、謳、羺、樓、涑、齁、婁、偷、頭、鉤、兜、裒', 9, FADE)
+    txt(d, 300, 352, '十五戶；裒九、侯七為盛，全韻不足六十字', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　侯第十九')
+    seal(d, 690, 330)
+
+
+def sc_you20(d):
+    """054 幽第二十（下平）：十二户，虯七・樛五。"""
+    txt(d, 300, 26, '廣韻卷二　幽第二十（下平）　尤同用　一韻十二小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(3, '幽'), (7, '虯'), (3, '彪'), (3, '鏐'), (5, '樛'), (3, '淲'),
+            (1, '稵'), (1, '犙'), (1, '聱'), (2, '飍'), (2, '繆'), (2, '幼')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 152 + col * 94, 124 + row * 68
+        r = 8 + math.sqrt(c) * 4.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('虯', '樛', '幽') else FADE, width=1)
+        txt(d, cx, cy, lab, 9, ZHE)
+    txt(d, 572, 122, '虯 7、樛 5', 10, ZHE, anchor='lm')
+    txt(d, 572, 148, '幽 3、彪 3、鏐 3', 9, FADE, anchor='lm')
+    txt(d, 572, 174, '淲 3', 9, FADE, anchor='lm')
+    txt(d, 572, 202, '十二戶，四等', 9, INK, anchor='lm')
+    txt(d, 572, 228, '全韻不足四十字', 9, ZHE, anchor='lm')
+    txt(d, 300, 326, '幽、虯、彪、鏐、樛、淲、飍、繆、幼', 9, FADE)
+    txt(d, 300, 352, '十二戶；虯七為最大，幽戶僅三字', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　幽第二十')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20}
 
 
 def build(n):
