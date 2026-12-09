@@ -1540,7 +1540,70 @@ def sc_yan24(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24}
+def sc_tian25(d):
+    """059 添第二十五（下平）：八户，兼七・鬑六。"""
+    txt(d, 300, 26, '廣韻卷二　添第二十五（下平）　鹽同用　一韻八小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(4, '添'), (5, '甜'), (6, '鬑'), (3, '謙'), (7, '兼'), (3, '嫌'), (3, '鮎'), (2, '馦')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 138 + col * 86, 128 + row * 82
+        r = 14 + math.sqrt(c) * 6.0
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('兼', '鬑') else FADE, width=1)
+        txt(d, cx, cy, lab, 10, ZHE)
+    txt(d, 572, 130, '兼 7、鬑 6', 10, ZHE, anchor='lm')
+    txt(d, 572, 156, '甜 5、添 4', 9, FADE, anchor='lm')
+    txt(d, 572, 182, '謙 3、嫌 3、鮎 3', 9, FADE, anchor='lm')
+    txt(d, 572, 210, '八戶，四等，閉口', 9, INK, anchor='lm')
+    txt(d, 300, 326, '添、甜、鬑、謙、兼、嫌、鮎、馦', 9, FADE)
+    txt(d, 300, 352, '八戶；兼七、鬑六，全韻不足三十字', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　添第二十五')
+    seal(d, 690, 330)
+
+
+def sc_xian26(d):
+    """060 咸第二十六（下平）：九户，咸十・緘七。"""
+    txt(d, 300, 26, '廣韻卷二　咸第二十六（下平）　銜同用　一韻九小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(10, '咸'), (7, '緘'), (3, '攕'), (3, '嵒'), (2, '㰹'), (3, '詀'), (2, '諵'), (3, '䜛'), (5, '鵮')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 3, i // 3
+        cx, cy = 152 + col * 100, 112 + row * 70
+        r = 8 + math.sqrt(c) * 5.0
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('咸', '緘') else FADE, width=1)
+        txt(d, cx, cy, lab, 10, ZHE)
+    txt(d, 572, 130, '咸 10、緘 7', 10, ZHE, anchor='lm')
+    txt(d, 572, 156, '鵮 5', 9, FADE, anchor='lm')
+    txt(d, 572, 182, '餘戶二至三字', 9, FADE, anchor='lm')
+    txt(d, 572, 210, '九戶，二等，閉口', 9, INK, anchor='lm')
+    txt(d, 300, 326, '咸、緘、攕、嵒、詀、諵、䜛、鵮', 9, FADE)
+    txt(d, 300, 352, '九戶；咸十、緘七為盛', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　咸第二十六')
+    seal(d, 690, 330)
+
+
+def sc_xian27(d):
+    """061 銜第二十七（下平）：七户。"""
+    txt(d, 300, 26, '廣韻卷二　銜第二十七（下平）　咸同用　一韻七小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(4, '銜'), (3, '巉'), (3, '巖'), (2, '攙'), (3, '衫'), (3, '監'), (2, '嵌')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 146 + col * 88, 122 + row * 80
+        r = 10 + math.sqrt(c) * 5.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('銜',) else FADE, width=1)
+        txt(d, cx, cy, lab, 10, ZHE)
+    txt(d, 572, 132, '銜 4、巉 3、巖 3', 10, ZHE, anchor='lm')
+    txt(d, 572, 158, '衫 3、監 3', 9, FADE, anchor='lm')
+    txt(d, 572, 184, '攙 2、嵌 2', 9, FADE, anchor='lm')
+    txt(d, 572, 212, '七戶，二等，閉口', 9, INK, anchor='lm')
+    txt(d, 300, 326, '銜、巉、巖、攙、衫、監、嵌', 9, FADE)
+    txt(d, 300, 352, '七戶；全韻不足二十五字，閉口諸韻之最簡', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　銜第二十七')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27}
 
 
 def build(n):
