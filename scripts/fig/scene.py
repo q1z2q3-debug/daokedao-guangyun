@@ -703,7 +703,33 @@ def sc_zhen(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen}
+def sc_zhun(d):
+    """025 谆第十八：十七户，旬十七为最大。"""
+    txt(d, 300, 26, '廣韻卷一　諄第十八　臻同用　一韻十七小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    counts = [5, 8, 2, 4, 13, 4, 5, 15, 3, 10, 5, 1, 1, 2, 17, 4, 2]
+    labs = {14: '旬', 7: '淪', 4: '純'}
+    for i, c in enumerate(counts):
+        col, row = i % 4, i // 4
+        cx, cy = 150 + col * 94, 114 + row * 44
+        r = 4 + math.sqrt(c) * 3.2
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 9, ZHE, True)
+    txt(d, 572, 110, '旬 17、淪 15、純 13', 9, FADE, anchor='lm')
+    txt(d, 572, 136, '逡 10、椿 8', 9, FADE, anchor='lm')
+    txt(d, 572, 162, '諄 5、脣 5、遵 5、均 4', 9, FADE, anchor='lm')
+    txt(d, 572, 194, '十七戶，全為合口', 9, INK, anchor='lm')
+    txt(d, 572, 220, '三等', 9, INK, anchor='lm')
+    txt(d, 572, 250, '字多水、木、', 8, FADE, anchor='lm')
+    txt(d, 572, 272, '動作之名', 8, FADE, anchor='lm')
+    txt(d, 300, 326, '諄、椿、荀、純、犉、脣、淪、屯、逡、遵、春、鷷、勻、旬、均、砏', 9, FADE)
+    txt(d, 300, 354, '十七戶；旬十七為最大，全韻皆合口三等', 11, INK)
+    caption(d, 692, 48, '廣韻卷一　諄第十八')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun}
 
 
 def build(n):
