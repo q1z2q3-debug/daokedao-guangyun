@@ -651,7 +651,32 @@ def sc_hui(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui}
+def sc_hai(d):
+    """023 咍第十六：十六户，来二十五为大。"""
+    txt(d, 300, 26, '廣韻卷一　咍第十六　灰同用　一韻十六小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    counts = [3, 5, 6, 15, 9, 25, 12, 4, 2, 7, 8, 8, 7, 1, 2, 1]
+    labs = {5: '來', 3: '臺'}
+    for i, c in enumerate(counts):
+        col, row = i % 4, i // 4
+        cx, cy = 150 + col * 94, 116 + row * 56
+        r = 4 + math.sqrt(c) * 3.4
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 9, ZHE, True)
+    txt(d, 572, 112, '來 25、臺 15、烖 12', 10, ZHE, anchor='lm')
+    txt(d, 572, 140, '裁 9、孩 8、鰓 8、皚 7', 10, FADE, anchor='lm')
+    txt(d, 572, 168, '胎 7、哀 6、開 5', 10, FADE, anchor='lm')
+    txt(d, 572, 198, '開口一等', 10, INK, anchor='lm')
+    txt(d, 572, 226, '來戶二十五字，', 10, FADE, anchor='lm')
+    txt(d, 572, 250, '一族之字皆歸之', 10, FADE, anchor='lm')
+    txt(d, 300, 326, '咍、開、哀、臺、裁、來、烖、猜、胎、孩、鰓、皚、能、㹗……', 10, FADE)
+    txt(d, 300, 354, '十六戶；來二十五獨盛，來族盡聚一戶', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　咍第十六')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai}
 
 
 def build(n):
