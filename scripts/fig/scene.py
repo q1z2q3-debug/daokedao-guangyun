@@ -2305,27 +2305,26 @@ def sc_mian28(d):
 
 
 def sc_xiao29(d):
-    """092 篠第二十九（上聲）：三十四户、二百一十一字，小同用。"""
-    txt(d, 300, 26, '廣韻卷三　篠第二十九（上聲）　小同用　一韻三十四小韻', 13, FADE)
-    data = [7, 10, 9, 14, 3, 4, 15, 9, 5, 8, 2, 2, 11, 3, 4, 1, 3, 7, 8, 5, 8, 10, 5, 12,
-            4, 4, 8, 7, 3, 8, 1, 9, 1, 1]
-    labs = {0: '篠', 6: '杳', 3: '了', 1: '皎', 23: '矯'}
+    """092 篠第二十九（上聲）：十二户、九十三字，小同用。"""
+    txt(d, 300, 26, '廣韻卷三　篠第二十九（上聲）　小同用　一韻十二小韻', 13, FADE)
+    data = [7, 12, 9, 14, 3, 4, 15, 9, 5, 8, 2, 5]
+    labs = {0: '篠', 1: '皎', 3: '了', 6: '杳', 7: '嬲'}
     box(d, 96, 86, 452, 290, w=1.4)
     for i, c in enumerate(data):
-        col, row = i % 6, i // 6
-        cx, cy = 124 + col * 56, 106 + row * 34
-        r = 4.0 + math.sqrt(c) * 2.2
+        col, row = i % 4, i // 4
+        cx, cy = 132 + col * 78, 126 + row * 66
+        r = 7.0 + math.sqrt(c) * 4.0
         d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
         if i in labs:
-            txt(d, cx, cy + 1, labs[i], 8, ZHE, True)
+            txt(d, cx, cy + 1, labs[i], 11, ZHE, True)
     txt(d, 572, 108, '杳 15、了 14', 10, ZHE, anchor='lm')
-    txt(d, 572, 134, '矯 12、肇 11', 9, FADE, anchor='lm')
-    txt(d, 572, 160, '皎 10、眇 10', 9, FADE, anchor='lm')
-    txt(d, 572, 190, '三十四戶，二百一十一字', 9, INK, anchor='lm')
-    txt(d, 572, 220, '篠戶七，非最大', 9, ZHE, anchor='lm')
+    txt(d, 572, 134, '皎 12、鳥 9', 9, FADE, anchor='lm')
+    txt(d, 572, 160, '嬲 9、窕 8', 9, FADE, anchor='lm')
+    txt(d, 572, 190, '十二戶，九十三字', 9, INK, anchor='lm')
+    txt(d, 572, 220, '篠戶七，居第六', 9, ZHE, anchor='lm')
     txt(d, 572, 246, '與小韵同用', 9, FADE, anchor='lm')
-    txt(d, 300, 322, '篠、皎、鳥、了、朓、䥵、杳、嬲、皛、窕、磽、湫、肇、沼、夭、巐、少、擾 ……', 8, FADE)
-    txt(d, 300, 352, '三十四戶；杳十五為最大，了十四次之', 11, INK)
+    txt(d, 300, 322, '篠、皎、鳥、了、朓、䥵、杳、嬲、皛、窕、磽、湫', 8, FADE)
+    txt(d, 300, 352, '十二戶；杳十五為最大，了十四次之', 11, INK)
     caption(d, 692, 48, '廣韻卷三　篠第二十九')
     seal(d, 690, 330)
 
