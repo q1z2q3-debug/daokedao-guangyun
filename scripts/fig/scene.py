@@ -878,7 +878,7 @@ def sc_hen(d):
 
 def sc_han(d):
     """032 寒第二十五：十二户，干十六、坛十五为大。"""
-    txt(d, 300, 26, '廣韻卷一　寒第二十五　桓同用　一韻十二小韻', 13, FADE)
+    txt(d, 300, 26, '廣韻卷一　寒第二十五　桓同用　一韻十四小韻', 13, FADE)
     box(d, 96, 86, 452, 290, w=1.4)
     data = [(3, '寒'), (6, '單'), (5, '安'), (3, '難'), (3, '餐'), (10, '灘'),
             (15, '壇'), (7, '殘'), (16, '干'), (12, '蘭'), (7, '看'), (2, '頇')]
@@ -1424,7 +1424,7 @@ def sc_hou19(d):
 
 def sc_you20(d):
     """054 幽第二十（下平）：十二户，虯七・樛五。"""
-    txt(d, 300, 26, '廣韻卷二　幽第二十（下平）　尤同用　一韻十二小韻', 13, FADE)
+    txt(d, 300, 26, '廣韻卷二　幽第二十（下平）　尤同用　一韻十四小韻', 13, FADE)
     box(d, 96, 86, 452, 290, w=1.4)
     data = [(3, '幽'), (7, '虯'), (3, '彪'), (3, '鏐'), (5, '樛'), (3, '淲'),
             (1, '稵'), (1, '犙'), (1, '聱'), (2, '飍'), (2, '繆'), (2, '幼')]
@@ -2207,7 +2207,30 @@ def sc_huan24(d):
     txt(d, 300, 340, '十七戶；緩十四最大，管十二次之', 11, INK)
     caption(d, 692, 46, '廣韻卷三　緩第二十四')
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15, 79: sc_zhen16, 80: sc_zhun17, 81: sc_wen18, 82: sc_yin19, 83: sc_ruan20, 84: sc_hun21, 85: sc_hen22, 86: sc_han23, 87: sc_huan24}
+
+def sc_shan25(d):
+    """088 潸第二十五（上聲）：十四户、三十九字，產同用。"""
+    txt(d, 300, 26, '廣韻卷三　潸第二十五（上聲）　產同用　一韻十四小韻', 13, FADE)
+    data = [(1, '潸'), (1, '綰'), (6, '版'), (3, '䩆'), (4, '赧'), (5, '僴'),
+            (7, '睆'), (3, '阪'), (2, '矕'), (2, '□'), (1, '□'), (1, '㹽'), (1, '眅'), (2, '撰')]
+    x0, y0, dx, dy = 140, 104, 68, 54
+    for i, (c, lab) in enumerate(data):
+        cx = x0 + (i % 5) * dx
+        cy = y0 + (i // 5) * dy
+        r = 8 + (c ** 0.5) * 5.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('潸', '睆') else FADE, width=1)
+        txt(d, cx, cy, lab, 10, INK if lab in ('潸', '睆') else FADE)
+    box(d, 100, 72, 440, 264)
+    txt(d, 572, 118, '睆 7、版 6、僴 5', 10, ZHE, anchor='lm')
+    txt(d, 572, 144, '赧 4、䩆 3、阪 3', 9, FADE, anchor='lm')
+    txt(d, 572, 172, '十四戶，三十九字', 9, INK, anchor='lm')
+    txt(d, 572, 200, '潸戶一字，訓淚下皃', 9, INK, anchor='lm')
+    txt(d, 572, 226, '產同用', 9, FADE, anchor='lm')
+    txt(d, 300, 300, '潸、綰、版、䩆、赧、僴、睆、阪、矕、□、□、㹽、眅、撰', 8, FADE)
+    txt(d, 300, 338, '十四戶；睆七最大，版六次之', 11, INK)
+    caption(d, 692, 46, '廣韻卷三　潸第二十五')
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15, 79: sc_zhen16, 80: sc_zhun17, 81: sc_wen18, 82: sc_yin19, 83: sc_ruan20, 84: sc_hun21, 85: sc_hen22, 86: sc_han23, 87: sc_huan24, 88: sc_shan25}
 
 
 def build(n):
