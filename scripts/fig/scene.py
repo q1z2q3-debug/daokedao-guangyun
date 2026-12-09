@@ -1515,7 +1515,32 @@ def sc_tan23(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23}
+def sc_yan24(d):
+    """058 鹽第二十四（下平）：二十三户，廉・鹽・詹・淹等。"""
+    txt(d, 300, 26, '廣韻卷二　鹽第二十四（下平）　添同用　一韻二十三小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(6, '鹽'), (3, '廉'), (2, '砭'), (3, '銛'), (3, '籤'), (4, '詹'), (3, '棎'), (3, '苫'),
+            (3, '䪜'), (3, '黏'), (3, '炎'), (4, '霑'), (2, '覘'), (3, '淹'), (3, '尖'), (3, '箝'),
+            (3, '懕'), (1, '燅'), (1, '㶣'), (3, '鍼'), (3, '襜'), (3, '陝'), (2, '猒')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 5, i // 5
+        cx, cy = 132 + col * 74, 106 + row * 46
+        r = 4 + math.sqrt(c) * 2.7
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('鹽',) else FADE, width=1)
+        if lab == '鹽':
+            txt(d, cx, cy, lab, 7, ZHE, True)
+    txt(d, 572, 110, '鹽 6、詹 4、霑 4', 9, ZHE, anchor='lm')
+    txt(d, 572, 136, '餘戶多三字', 9, FADE, anchor='lm')
+    txt(d, 572, 164, '二十三戶，三等', 9, INK, anchor='lm')
+    txt(d, 572, 190, '閉口 -m，開合兼具', 9, FADE, anchor='lm')
+    txt(d, 572, 216, '戶多而字極少', 9, ZHE, anchor='lm')
+    txt(d, 300, 326, '鹽、廉、砭、銛、籤、詹、苫、黏、炎、霑、淹、尖、箝、鍼、襜、陝', 8, FADE)
+    txt(d, 300, 352, '二十三戶；鹽六字為最大，全韻不足七十字', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　鹽第二十四')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24}
 
 
 def build(n):
