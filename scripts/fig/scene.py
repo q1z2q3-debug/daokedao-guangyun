@@ -432,7 +432,30 @@ def sc_zhi2(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2}
+def sc_zhi3(d):
+    """014 之第七：二十五户，独用。"""
+    txt(d, 300, 26, '廣韻卷一　之第七　獨用　一韻二十五小韻', 13, FADE)
+    box(d, 100, 86, 460, 290, w=1.4)
+    counts = [4, 27, 7, 2, 3, 2, 2, 2, 21, 2, 12, 7, 2, 2, 15, 2, 4, 3, 2, 2, 14, 1, 1, 1, 1]
+    labs = {1: '飴', 8: '而', 14: '僖', 20: '茲'}
+    for i, c in enumerate(counts):
+        col, row = i % 5, i // 5
+        cx, cy = 136 + col * 66, 110 + row * 42
+        r = 4 + math.sqrt(c) * 3.4
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 10, ZHE, True)
+    txt(d, 480, 130, '之', 20, INK, True)
+    txt(d, 480, 162, '止而切　止也', 9, FADE)
+    txt(d, 480, 196, '㞢：篆文象芝草形', 9, FADE)
+    txt(d, 480, 234, '出也　往也　適也', 9, ZHE)
+    txt(d, 300, 326, '之 4、飴 27、時 7、而 21、僖 15、茲 14、詞 7 ……', 12, FADE)
+    txt(d, 300, 354, '二十五戶；一字之戶凡四（茬・漦・抾・䀵）', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　之第七')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3}
 
 
 def build(n):
