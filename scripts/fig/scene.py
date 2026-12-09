@@ -1175,7 +1175,32 @@ def sc_ge8(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8}
+def sc_ma9(d):
+    """044 麻第九（下平）：三十六户，遐十四・鯊十一。"""
+    txt(d, 300, 26, '廣韻卷二　麻第九（下平）　獨用　一韻三十六小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    big = {0: 8, 2: 3, 12: 14, 13: 7, 15: 3, 16: 9, 17: 11, 18: 7, 20: 15, 21: 4, 22: 5,
+           24: 1, 25: 4, 27: 6, 28: 4, 29: 8, 30: 6}
+    labs = {0: '麻', 12: '遐', 17: '鯊'}
+    for i in range(36):
+        col, row = i % 6, i // 6
+        cx, cy = 126 + col * 60, 110 + row * 44
+        r = 3 + math.sqrt(big.get(i, 2)) * 2.4
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 7, ZHE, True)
+    txt(d, 572, 110, '遐 14、鯊 11', 10, ZHE, anchor='lm')
+    txt(d, 572, 136, '叉 9、華 8、奓 8', 9, FADE, anchor='lm')
+    txt(d, 572, 162, '葩 7、牙 7', 9, FADE, anchor='lm')
+    txt(d, 572, 188, '三十六戶，獨用', 9, INK, anchor='lm')
+    txt(d, 572, 214, '二等，開合兼具', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '麻、車、奢、邪、遮、嗟、蛇、華、瓜、拏、嘉、遐、葩、鴉、巴、叉、鯊、牙、樝、闍、窊', 7, FADE)
+    txt(d, 300, 352, '三十六戶；遐十四為最大，麻戶僅八字', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　麻第九')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9}
 
 
 def build(n):
