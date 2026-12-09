@@ -1786,7 +1786,79 @@ def sc_zhi6(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6}
+def sc_wei7(d):
+    """070 尾第七（上聲）：十三户、六十九字。"""
+    txt(d, 300, 26, '廣韻卷三　尾第七（上聲）　獨用　一韻十三小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(8, '尾'), (6, '扆'), (2, '豈'), (4, '蟣'), (7, '斐'), (8, '匪'), (13, '韙'),
+            (1, '鬼'), (5, '虺'), (2, '顗'), (5, '豨'), (2, '磈'), (6, '膹')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 138 + col * 86, 118 + row * 46
+        r = 8 + math.sqrt(c) * 4.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('尾',) else FADE, width=1)
+        txt(d, cx, cy, lab, 9, ZHE)
+    txt(d, 572, 130, '韙 13、尾 8、匪 8', 10, ZHE, anchor='lm')
+    txt(d, 572, 156, '斐 7、扆 6、膹 6', 9, FADE, anchor='lm')
+    txt(d, 572, 182, '虺 5、豨 5', 9, FADE, anchor='lm')
+    txt(d, 572, 210, '十三戶，六十九字', 9, INK, anchor='lm')
+    txt(d, 572, 236, '八微之上聲', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '尾、扆、豈、蟣、斐、匪、韙、鬼、虺、顗、豨、磈、膹', 9, FADE)
+    txt(d, 300, 352, '十三戶；韙十三為最大，鬼戶只一字', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　尾第七')
+    seal(d, 690, 330)
+
+
+def sc_yu8(d):
+    """071 語第八（上聲）：二十五户、一百四十四字。"""
+    txt(d, 300, 26, '廣韻卷三　語第八（上聲）　獨用　一韻二十五小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(12, '語'), (13, '吕'), (9, '佇'), (1, '與'), (4, '䰞'), (6, '汝'), (5, '暑'),
+            (2, '杵'), (9, '貯'), (9, '諝'), (3, '楮'), (2, '許'), (10, '巨'), (7, '所'),
+            (8, '楚'), (2, '阻'), (2, '齟'), (6, '咀'), (2, '缺'), (10, '舉'), (11, '叙'),
+            (5, '去'), (2, '野'), (1, '苴'), (3, '苴')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 5, i // 5
+        cx, cy = 134 + col * 72, 112 + row * 38
+        r = 6 + math.sqrt(c) * 3.3
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('語',) else FADE, width=1)
+        txt(d, cx, cy, lab, 8, ZHE)
+    txt(d, 572, 120, '吕 13、語 12', 10, ZHE, anchor='lm')
+    txt(d, 572, 146, '叙 11、巨 10、舉 10', 9, FADE, anchor='lm')
+    txt(d, 572, 172, '佇 9、貯 9、諝 9', 9, FADE, anchor='lm')
+    txt(d, 572, 202, '二十五戶，一百五十字', 9, INK, anchor='lm')
+    txt(d, 572, 232, '三等，魚之上聲', 9, FADE, anchor='lm')
+    txt(d, 300, 322, '語、吕、佇、與、汝、暑、杵、貯、諝、楮、許、巨、所、楚、阻、咀、舉、叙、去、野', 8, FADE)
+    txt(d, 300, 352, '二十五戶；吕十三為最大，語十二次之', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　語第八')
+    seal(d, 690, 330)
+
+
+def sc_yu9(d):
+    """072 麌第九（上聲）：二十一户、一百三十七字。"""
+    txt(d, 300, 26, '廣韻卷三　麌第九（上聲）　姥同用　一韻二十一小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(3, '麌'), (15, '羽'), (10, '甫'), (2, '武'), (15, '父'), (13, '撫'), (3, '柱'),
+            (12, '詡'), (4, '豎'), (12, '庾'), (5, '主'), (3, '傴'), (4, '拄'), (3, '乳'),
+            (2, '窶'), (2, '數'), (11, '矩'), (1, '取'), (13, '縷'), (2, '缺'), (2, '䝒')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 5, i // 5
+        cx, cy = 134 + col * 72, 112 + row * 38
+        r = 6 + math.sqrt(c) * 3.3
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('麌',) else FADE, width=1)
+        txt(d, cx, cy, lab, 8, ZHE)
+    txt(d, 572, 120, '武 24、甫 19', 10, ZHE, anchor='lm')
+    txt(d, 572, 146, '羽 15、父 15、撫 13', 9, FADE, anchor='lm')
+    txt(d, 572, 172, '縷 13、詡 12、庾 12', 9, FADE, anchor='lm')
+    txt(d, 572, 202, '二十一戶，一百六十六字', 9, INK, anchor='lm')
+    txt(d, 572, 232, '三等，虞之上聲', 9, FADE, anchor='lm')
+    txt(d, 300, 322, '麌、羽、甫、武、父、撫、柱、詡、豎、庾、主、傴、拄、乳、窶、數、矩、取、縷', 8, FADE)
+    txt(d, 300, 352, '二十一戶；武二十四為最大，甫十九次之', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　麌第九')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9}
 
 
 def build(n):
