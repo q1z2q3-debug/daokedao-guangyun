@@ -324,7 +324,32 @@ def sc_dong2(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2}
+def sc_zhong(d):
+    """010 鍾第三：一格十八户，容最大。"""
+    txt(d, 300, 26, '廣韻卷一　鍾第三　冬同用　一韻十八小韻', 13, FADE)
+    box(d, 90, 80, 560, 300, w=1.4)
+    counts = [18, 9, 6, 4, 11, 35, 5, 10, 4, 16, 8, 7, 8, 16, 10, 16, 6, 2]
+    labs = {0: '鍾', 5: '容', 13: '峰'}
+    for i, c in enumerate(counts):
+        col, row = i % 6, i // 6
+        cx, cy = 126 + col * 80, 116 + row * 60
+        r = 4 + math.sqrt(c) * 3.0
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 11, ZHE, True)
+    # 鍾鐘二字并列
+    box(d, 576, 108, 662, 190, w=1.0, col=FADE)
+    txt(d, 602, 140, '鍾', 18, INK, True)
+    txt(d, 640, 140, '鐘', 18, INK, True)
+    txt(d, 619, 172, '一音兩形', 9, FADE)
+    txt(d, 619, 214, '酒器與樂器', 9, FADE)
+    txt(d, 300, 330, '鍾 18、龍 9、舂 6、松 4、衝 11、容 35、封 5、胷 10 ……', 12, FADE)
+    txt(d, 300, 356, '十八戶約一百九十字；容之一戶三十五，為全韻之最', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　鍾第三')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong}
 
 
 def build(n):

@@ -240,7 +240,22 @@ def f9():
     return s
 
 
-FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7, 8: f8, 9: f9}
+def f10():
+    """010 一音两形：鍾与鐘同户。"""
+    s, _ = title_block('廣韻卷一　鍾與鐘')
+    s += [R(170, 96, 110, 110, 1.6), T(225, 150, '鍾', 34, INK, 'middle', True), T(225, 186, '酒器　量名', 9, FADE, 'middle')]
+    s += [R(440, 96, 110, 110, 1.6), T(495, 150, '鐘', 34, INK, 'middle', True), T(495, 186, '樂器', 9, FADE, 'middle')]
+    s += ['<path d="M290,152 L430,152" stroke="%s" stroke-width="1.4" stroke-dasharray="5 4"/>' % ZHE]
+    s += [T(360, 140, '同一小韻', 10, ZHE, 'middle')]
+    s += [T(360, 214, '職容切　十八字　一戶', 11, INK, 'middle')]
+    s += [T(360, 268, '器不同，音不異；字不同，戶不異', 11, FADE, 'middle')]
+    s += [T(360, 296, '形別而音同，正小韻之為小韻', 10, FADE, 'middle')]
+    s += concl(344, '同戶之字，音同而形異也')
+    s += [seal()]
+    return s
+
+
+FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7, 8: f8, 9: f9, 10: f10}
 
 
 def build(n):
