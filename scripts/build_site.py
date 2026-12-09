@@ -52,8 +52,8 @@ SHELL = '''<!doctype html>
 def load_ch():
     return json.load(open(os.path.join(BOOK, 'chapters.json'), encoding='utf-8'))['items']
 
-def load82():
-    return json.load(open(os.path.join(BOOK, '82.json'), encoding='utf-8'))['items']
+def load83():
+    return json.load(open(os.path.join(BOOK, '83.json'), encoding='utf-8'))['items']
 
 def inline(s):
     s = html.escape(s)
@@ -124,7 +124,7 @@ def build_pages(cnt, chs):
         SHELL.format(title='叙 ｜ 润泽说 道可道之广韵', desc='五路之外，为什么读韵书',
                      canonical=SITE + '/intro.html', css=CSS, body=md2html(md),
                      foot='润泽说 道可道之广韵 · v' + VER))
-    items = load82()
+    items = load83()
     rows = []
     for it in items:
         if os.path.exists(os.path.join(K, '%03d.html' % it['no'])):
@@ -138,12 +138,12 @@ def build_pages(cnt, chs):
                      css=CSS, body=mulu, foot='润泽说 道可道之广韵 · v' + VER))
     pend = [it for it in items if not os.path.exists(os.path.join(K, '%03d.html' % it['no']))]
     if not pend:
-        dbody = ('<h1>待补</h1><div class="meta">导读 82／82 课　·　逐韵读本 0 韵</div>'
+        dbody = ('<h1>待补</h1><div class="meta">导读 83／83 课　·　逐韵读本 0 韵</div>'
                  '<p style="text-align:center;color:#7C6D5C">五卷导读已全部落齐，双图与田字格齐备。</p>'
                  '<p style="text-align:center;color:#7C6D5C">下一阶段：一韵一课，二百六韵依原本次第，'
                  '不跳韵、不并韵；每韵出韵目、反切、所系之字数与一句断语。此列尚未开卷。</p>')
     else:
-        dbody = ('<h1>待补</h1><div class="meta">已落 %d 课／共 82 课</div><p>%s</p>'
+        dbody = ('<h1>待补</h1><div class="meta">已落 %d 课／共 83 课</div><p>%s</p>'
                  % (7 - len(pend), '、'.join(it['name'] for it in pend)))
     open(os.path.join(DOCS, 'daihu.html'), 'w', encoding='utf-8').write(
         SHELL.format(title='待补 ｜ 润泽说 道可道之广韵', desc='待补之课', canonical=SITE + '/daihu.html',
