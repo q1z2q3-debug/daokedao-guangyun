@@ -927,7 +927,32 @@ def sc_huan(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan}
+def sc_shan27(d):
+    """034 删第二十七：十一户，班十三为最大。"""
+    txt(d, 300, 26, '廣韻卷一　刪第二十七　山同用　一韻十一小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(2, '刪'), (6, '關'), (5, '彎'), (3, '還'), (13, '班'), (7, '蠻'),
+            (2, '顔'), (4, '姦'), (3, '攀'), (1, '奻'), (1, '豻')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 148 + col * 96, 122 + row * 60
+        r = 5 + math.sqrt(c) * 4.2
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab == '班' else FADE, width=1)
+        if lab:
+            txt(d, cx, cy, lab, 9, ZHE, True)
+    txt(d, 572, 112, '班 13、蠻 7', 10, ZHE, anchor='lm')
+    txt(d, 572, 138, '關 6、彎 5', 9, FADE, anchor='lm')
+    txt(d, 572, 164, '姦 4、還 3、攀 3', 9, FADE, anchor='lm')
+    txt(d, 572, 194, '二等開口為主', 9, INK, anchor='lm')
+    txt(d, 572, 222, '合口（關、彎、還）', 9, FADE, anchor='lm')
+    txt(d, 572, 244, '僅數戶', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '刪、關、彎、還、班、蠻、顔、姦、攀、奻、豻', 9, FADE)
+    txt(d, 300, 354, '十一戶；班十三為最大，刪戶僅二字', 11, INK)
+    caption(d, 692, 48, '廣韻卷一　刪第二十七')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27}
 
 
 def build(n):
