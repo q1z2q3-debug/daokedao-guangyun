@@ -378,7 +378,35 @@ def sc_jiang(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang}
+def sc_zhi(d):
+    """012 支第五：五十六户，与脂之三韵同用。"""
+    txt(d, 300, 26, '廣韻卷一　支第五　脂之同用　一韻五十六小韻', 13, FADE)
+    box(d, 80, 84, 470, 296, w=1.4)
+    for i in range(56):
+        col, row = i % 8, i // 8
+        cx, cy = 108 + col * 46, 104 + row * 28
+        r = 5 + (3 if i in (0, 1, 2, 12, 25) else 0)
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)],
+                  outline=INK if i in (0, 1, 2) else FADE, width=1)
+    txt(d, 108, 100, '支', 9, ZHE, True)
+    txt(d, 154, 100, '移', 9, ZHE, True)
+    # 三韵桥
+    for (x, lab) in ((504, "支"), (582, "脂"), (660, "之")):
+        box(d, x - 26, 112, x + 26, 172, w=1.0, col=FADE)
+        txt(d, x, 142, lab, 15, INK, True)
+    ink(d, [(518, 142), (544, 142)], w=1.2, col=ZHE)
+    ink(d, [(596, 142), (622, 142)], w=1.2, col=ZHE)
+    txt(d, 570, 96, '三韻同用', 9, ZHE)
+    txt(d, 602, 126, '同', 9, ZHE)
+    txt(d, 570, 200, '通押，如一大韻', 10, FADE)
+    txt(d, 570, 226, '支五十六戶　脂之各數十戶', 9, FADE)
+    txt(d, 300, 330, '支、移、爲、嬀、逶、糜、羸、隨、虧、闚、奇、祇、宜、皮、離 ……', 12, FADE)
+    txt(d, 300, 356, '五十六戶，平聲第一巨韻；三韻同用，故支之窄不為病', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　支第五')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi}
 
 
 def build(n):
