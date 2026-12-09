@@ -349,7 +349,36 @@ def sc_zhong(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong}
+def sc_jiang(d):
+    """011 江第四：窄韵独用，一墙隔之。"""
+    txt(d, 300, 26, '廣韻卷一　江第四　獨用　一韻十八小韻', 13, FADE)
+    box(d, 82, 84, 400, 296, w=1.4)
+    counts = [11, 14, 8, 9, 4, 8, 5, 2, 7, 5, 4, 1, 12, 6, 5, 2, 1, 4]
+    labs = {0: '江', 1: '厖', 12: '腔'}
+    for i, c in enumerate(counts):
+        col, row = i % 5, i // 5
+        cx, cy = 116 + col * 62, 112 + row * 44
+        r = 3 + math.sqrt(c) * 2.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 10, ZHE, True)
+    # 墙
+    for y in range(96, 290, 10):
+        ink(d, [(430, y), (434, y + 8)], w=1.0, col=ZHE)
+    txt(d, 432, 74, '獨用之界', 11, ZHE)
+    # 对照三格
+    txt(d, 560, 108, '東　356 字', 11, FADE)
+    txt(d, 560, 146, '冬　 65 字（鍾同用）', 11, FADE)
+    txt(d, 560, 184, '鍾　190 字（冬同用）', 11, FADE)
+    txt(d, 560, 232, '江　108 字（獨用）', 12, ZHE, True)
+    txt(d, 560, 262, '窄而獨立，界不由字數', 10, FADE)
+    txt(d, 300, 330, '江 11、厖 14、囱 9、邦 4、栙 8、腔 12、幢 6 ……', 12, FADE)
+    txt(d, 300, 356, '十八戶一百八十字；江之獨用，是音理之界，非功令之寬', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　江第四')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang}
 
 
 def build(n):
