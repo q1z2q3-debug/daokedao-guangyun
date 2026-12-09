@@ -387,10 +387,12 @@ def f17():
     s, _ = title_block('廣韻卷一　騶虞之仁')
     # 兽形（简化：身、足、尾、头）
     s += ['<path d="M150,220 Q150,180 196,176 Q250,172 286,196 Q300,206 292,222" fill="none" stroke="%s" stroke-width="1.6"/>' % INK]
-    s += ['<path d="M286,196 Q312,182 326,190" fill="none" stroke="%s" stroke-width="1.2"/>' % INK]
+    s += ['<path d="M286,196 Q306,186 316,194" fill="none" stroke="%s" stroke-width="1.2"/>' % INK]
+    s += ['<ellipse cx="326" cy="198" rx="11" ry="9" fill="none" stroke="%s" stroke-width="1.2"/>' % INK]
+    s += ['<path d="M320,190 L316,176" stroke="%s" stroke-width="1.2"/>' % INK]
     s += [L(176, 222, 176, 244, 1.2, INK), L(204, 224, 204, 244, 1.2, INK)]
     s += [L(246, 224, 246, 244, 1.2, INK), L(272, 222, 272, 242, 1.2, INK)]
-    s += [DOT(310, 190, 2.5)]
+    s += [DOT(330, 197, 2.0)]
     s += [L(120, 246, 344, 246, 0.8, FADE)]
     s += ['<path d="M150,220 Q132,202 130,182" fill="none" stroke="%s" stroke-width="1.2"/>' % INK]
     s += [T(230, 268, '騶虞　仁獸也', 11, ZHE, 'middle')]
