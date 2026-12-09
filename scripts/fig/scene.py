@@ -455,7 +455,30 @@ def sc_zhi3(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3}
+def sc_wei(d):
+    """015 微第八：十四户，独用。"""
+    txt(d, 300, 26, '廣韻卷一　微第八　獨用　一韻十四小韻', 13, FADE)
+    box(d, 110, 90, 450, 286, w=1.4)
+    counts = [8, 6, 15, 4, 3, 5, 6, 4, 5, 3, 8, 2, 2, 3]
+    labs = {2: '幃', 10: '依'}
+    for i, c in enumerate(counts):
+        col, row = i % 5, i // 5
+        cx, cy = 148 + col * 64, 118 + row * 52
+        r = 5 + math.sqrt(c) * 4.4
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 11, ZHE, True)
+    txt(d, 148, 112, '微', 9, ZHE, True)
+    txt(d, 468, 120, '妙也　細也　少也', 9, FADE)
+    txt(d, 468, 148, '説文曰：隱行也', 10, ZHE)
+    txt(d, 468, 178, '三訓皆自隱生', 9, FADE)
+    txt(d, 300, 326, '微、揮、幃 15、霏、猆、肥、威、祈、機、希、依 8、沂、巍、歸、蘬', 11, FADE)
+    txt(d, 300, 354, '十四戶；字少而常用，形容之字多聚於此', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　微第八')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei}
 
 
 def build(n):
