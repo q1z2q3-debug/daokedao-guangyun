@@ -729,7 +729,31 @@ def sc_zhun(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun}
+def sc_zhen19(d):
+    """026 臻第十九：五户，全书最小之韵之一。"""
+    txt(d, 300, 26, '廣韻卷一　臻第十九　諄同用　一韻五小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    counts = [(11, '臻'), (20, '莘'), (3, '榛'), (1, ''), (1, '')]
+    for i, (c, lab) in enumerate(counts):
+        cx, cy = 160 + i * 66, 168
+        r = 6 + math.sqrt(c) * 5.4
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab else FADE, width=1)
+        if lab:
+            txt(d, cx, cy, lab, 11, ZHE, True)
+    txt(d, 572, 120, '莘 20、臻 11', 10, ZHE, anchor='lm')
+    txt(d, 572, 148, '榛 3', 9, FADE, anchor='lm')
+    txt(d, 572, 176, '另二戶各一字', 9, FADE, anchor='lm')
+    txt(d, 572, 208, '全韻僅五戶', 10, INK, anchor='lm')
+    txt(d, 572, 234, '字不過三十六', 9, FADE, anchor='lm')
+    txt(d, 572, 262, '廣韻中最小的', 9, FADE, anchor='lm')
+    txt(d, 572, 284, '平声韵之一', 9, FADE, anchor='lm')
+    txt(d, 300, 316, '五個圓，即一韻之全', 10, FADE)
+    txt(d, 300, 344, '臻、莘、榛，餘二戶各一形；莘二十字為最大', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　臻第十九')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19}
 
 
 def build(n):
