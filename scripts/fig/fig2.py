@@ -361,7 +361,28 @@ def f15():
     return s
 
 
-FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7, 8: f8, 9: f9, 10: f10, 11: f11, 12: f12, 13: f13, 14: f14, 15: f15}
+def f16():
+    """016 魚之象：象形之字，加偏旁而义转。"""
+    s, _ = title_block('廣韻卷一　魚之象')
+    s += ['<ellipse cx="212" cy="188" rx="62" ry="26" fill="none" stroke="%s" stroke-width="1.6"/>' % INK]
+    s += ['<path d="M268,188 L302,164 L296,188 L302,212 Z" fill="none" stroke="%s" stroke-width="1.4"/>' % INK]
+    s += [DOT(180, 180, 3)]
+    s += [T(150, 250, '象其形', 10, ZHE, 'middle')]
+    s += [T(150, 278, '魚，水蟲也', 11, FADE, 'middle')]
+    # 两形
+    s += [T(420, 150, '魚', 26, INK, 'middle', True)]
+    s += [T(560, 150, '漁', 26, INK, 'middle', True)]
+    s += [L(450, 142, 532, 142, 1.0, ZHE), T(491, 128, '加水旁', 9, ZHE, 'middle')]
+    s += [T(420, 182, '名物', 9, FADE, 'middle'), T(560, 182, '動作', 9, FADE, 'middle')]
+    s += [T(500, 226, '一義兩形，形變而義轉', 10, FADE, 'middle')]
+    s += [T(500, 256, '底本另收䰻・䱷，皆漁之異體', 9, FADE, 'middle')]
+    s += [T(500, 292, '魚韻所收，多此類形聲之字', 10, FADE, 'middle')]
+    s += concl(344, '魚者，非水蟲之謂，乃象之謂也')
+    s += [seal()]
+    return s
+
+
+FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7, 8: f8, 9: f9, 10: f10, 11: f11, 12: f12, 13: f13, 14: f14, 15: f15, 16: f16}
 
 
 def build(n):
