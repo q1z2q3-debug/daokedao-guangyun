@@ -1973,7 +1973,32 @@ def sc_hui14(d):
     txt(d, 300, 352, '十七戶；磥十六為最大，猥十次之', 11, INK)
     caption(d, 692, 46, '廣韻卷三　賄第十四')
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14}
+
+def sc_hai15(d):
+    """078 海第十五（上聲）：底本此页可核二十户、六十六字，海同用。"""
+    txt(d, 300, 26, '廣韻卷三　海第十五（上聲）　海同用　底本此頁可核二十戶', 13, FADE)
+    data = [(3, '海'), (9, '愷'), (4, '宰'), (11, '駘'), (3, '乃'), (4, '亥'), (3, '改'),
+            (1, '啡'), (7, '采'), (1, '等'), (2, '䆀'), (1, '在'), (2, '俖'), (4, '欸'),
+            (1, '佁'), (1, '㘆'), (1, '疓'), (2, '唻'), (2, '䑂'), (3, '倍')]
+    x0, y0, dx, dy = 132, 96, 66, 46
+    for i, (c, lab) in enumerate(data):
+        cx = x0 + (i % 5) * dx
+        cy = y0 + (i // 5) * dy
+        r = 7 + (c ** 0.5) * 4.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('海', '駘', '愷') else FADE, width=1)
+        txt(d, cx, cy, lab, 9, INK if lab in ('海', '駘', '愷') else FADE)
+    box(d, 96, 62, 448, 280)
+    txt(d, 572, 120, '駘 11、愷 9、采 7', 10, ZHE, anchor='lm')
+    txt(d, 572, 146, '宰 4、亥 4、欸 4', 9, FADE, anchor='lm')
+    txt(d, 572, 172, '底本此頁止於「倍」', 9, FADE, anchor='lm')
+    txt(d, 572, 196, '後段待校', 9, FADE, anchor='lm')
+    txt(d, 572, 226, '可核二十戶，六十六字', 9, INK, anchor='lm')
+    txt(d, 572, 252, '海同用，咍之上聲', 9, INK, anchor='lm')
+    txt(d, 300, 308, '海、愷、宰、駘、乃、亥、改、啡、采、等、䆀、在、俖、欸、佁、㘆、疓、唻、䑂、倍', 8, FADE)
+    txt(d, 300, 340, '二十戶；駘十一為最大，愷九次之', 11, INK)
+    caption(d, 692, 46, '廣韻卷三　海第十五')
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15}
 
 
 def build(n):
