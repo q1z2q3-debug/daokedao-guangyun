@@ -827,7 +827,56 @@ def sc_yuan(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan}
+def sc_hun(d):
+    """030 魂第二十三：可核十九户，屯二十二、昆二十为大。"""
+    txt(d, 300, 26, '廣韻卷一　魂第二十三　痕同用　可核十九小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(22, '魂'), (20, '昆'), (13, '昷'), (13, '門'), (6, '孫'), (5, '尊'),
+            (3, '存'), (7, '敦'), (7, '暾'), (22, '屯'), (1, '村'), (2, '㑮'),
+            (4, '盆'), (4, '奔'), (3, '論'), (7, '坤'), (6, '昏'), (3, '濆'), (1, '黁')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 5, i // 5
+        cx, cy = 132 + col * 72, 108 + row * 42
+        r = 3 + math.sqrt(c) * 2.7
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('魂', '昆', '屯') else FADE, width=1)
+        if lab and i in (0, 1, 9):
+            txt(d, cx, cy, lab, 9, ZHE, True)
+    txt(d, 572, 110, '屯 22、昆 20', 10, ZHE, anchor='lm')
+    txt(d, 572, 136, '昷 13、門 13', 9, FADE, anchor='lm')
+    txt(d, 572, 162, '敦 7、暾 7、坤 7', 9, FADE, anchor='lm')
+    txt(d, 572, 188, '孫 6、昏 6、尊 5', 9, FADE, anchor='lm')
+    txt(d, 572, 218, '合口一等', 9, INK, anchor='lm')
+    txt(d, 572, 244, '字多天地、人倫、', 8, FADE, anchor='lm')
+    txt(d, 572, 266, '器用之名', 8, FADE, anchor='lm')
+    txt(d, 300, 326, '魂、昆、昷、門、孫、尊、存、敦、暾、屯、村、㑮、盆、奔、論、坤、昏、濆、黁', 8, FADE)
+    txt(d, 300, 354, '可核十九戶；屯二十二、昆二十並盛', 11, INK)
+    caption(d, 692, 48, '廣韻卷一　魂第二十三')
+    seal(d, 690, 330)
+
+
+def sc_hen(d):
+    """031 痕第二十四：五户，全书最小韵。"""
+    txt(d, 300, 26, '廣韻卷一　痕第二十四　魂同用　一韻五小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(2, '痕'), (4, '根'), (3, '恩'), (1, '吞'), (3, '垠')]
+    for i, (c, lab) in enumerate(data):
+        cx, cy = 160 + i * 66, 172
+        r = 8 + math.sqrt(c) * 7.0
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK, width=1)
+        txt(d, cx, cy, lab, 11, ZHE)
+    txt(d, 572, 120, '根 4、恩 3、垠 3', 10, ZHE, anchor='lm')
+    txt(d, 572, 148, '痕 2、吞 1', 9, FADE, anchor='lm')
+    txt(d, 572, 176, '全韻僅五戶', 10, INK, anchor='lm')
+    txt(d, 572, 202, '字不滿二十', 9, FADE, anchor='lm')
+    txt(d, 572, 230, '與魂同用', 9, FADE, anchor='lm')
+    txt(d, 572, 258, '附於魂而後足', 9, FADE, anchor='lm')
+    txt(d, 300, 316, '五個圓，即一韻之全', 10, FADE)
+    txt(d, 300, 344, '痕、根、恩、吞、垠；痕戶二字，根四為最大', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　痕第二十四')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen}
 
 
 def build(n):
