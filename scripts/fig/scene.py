@@ -603,7 +603,31 @@ def sc_jia(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia}
+def sc_jie(d):
+    """021 皆第十四：二十四户，皆十九为最大。"""
+    txt(d, 300, 26, '廣韻卷一　皆第十四　佳同用　一韻二十四小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    counts = [19, 1, 9, 6, 4, 2, 3, 4, 2, 2, 2, 4, 1, 4, 1, 1, 4, 1, 2, 2, 1, 1, 1, 2]
+    labs = {0: '皆', 2: '諧'}
+    for i, c in enumerate(counts):
+        col, row = i % 6, i // 6
+        cx, cy = 134 + col * 62, 112 + row * 44
+        r = 3 + math.sqrt(c) * 2.9
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 9, ZHE, True)
+    txt(d, 572, 112, '皆 19、諧 9', 11, ZHE, anchor='lm')
+    txt(d, 572, 140, '排 6、乖 4、豺 4', 10, FADE, anchor='lm')
+    txt(d, 572, 168, '埋 4、崴 4、揩 4', 10, FADE, anchor='lm')
+    txt(d, 572, 198, '其餘戶多一二字', 10, FADE, anchor='lm')
+    txt(d, 572, 228, '皆為俱詞，虛字居首', 10, INK, anchor='lm')
+    txt(d, 300, 326, '皆、諧、排、乖、懷、匯、豺、差、虺、埋、齋、崴、唻、揩、摨、崽、搋、䐯、膗', 10, FADE)
+    txt(d, 300, 354, '二十四戶；皆十九獨盛，虛字領一韻', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　皆第十四')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie}
 
 
 def build(n):
