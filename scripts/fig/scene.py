@@ -2503,7 +2503,32 @@ def sc_yang36(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15, 79: sc_zhen16, 80: sc_zhun17, 81: sc_wen18, 82: sc_yin19, 83: sc_ruan20, 84: sc_hun21, 85: sc_hen22, 86: sc_han23, 87: sc_huan24, 88: sc_shan25, 89: sc_chan26, 90: sc_xian27, 91: sc_mian28, 92: sc_xiao29, 93: sc_xiao30, 94: sc_qiao31, 95: sc_hao32, 96: sc_ge33, 97: sc_guo34, 98: sc_ma35, 99: sc_yang36}
+def sc_dang37(d):
+    """100 蕩第三十七（上聲）獨用：二十三户、一百一十七字。"""
+    txt(d, 300, 26, '廣韻卷三　蕩第三十七（上聲）　獨用　一韻二十三小韻', 13, FADE)
+    data = [12, 4, 2, 6, 3, 2, 6, 12, 10, 5, 7, 11, 7, 2, 7, 2, 7, 3, 1, 1, 1, 3, 3]
+    labs = {0: '蕩', 7: '曭', 8: '莽'}
+    box(d, 96, 86, 452, 290, w=1.4)
+    for i, c in enumerate(data):
+        col, row = i % 6, i // 6
+        cx, cy = 120 + col * 52, 108 + row * 42
+        r = 3.4 + math.sqrt(c) * 2.0
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy + 1, labs[i], 7, ZHE, True)
+    txt(d, 572, 108, '蕩 12、曭 12、莽 10', 10, ZHE, anchor='lm')
+    txt(d, 572, 134, '朗 7、慷 7、晃 7、慌 7', 9, FADE, anchor='lm')
+    txt(d, 572, 160, '榜 6、沆 6、黨 5', 9, FADE, anchor='lm')
+    txt(d, 572, 190, '二十三戶，一百一十七字', 9, INK, anchor='lm')
+    txt(d, 572, 220, '一韻多「不明」之字', 9, ZHE, anchor='lm')
+    txt(d, 572, 246, '日無光、月不明、目無睛', 9, FADE, anchor='lm')
+    txt(d, 300, 322, '蕩、崵、婸、潒、惕、璗、盪、䑗、簜、嵣、顙、磉、廣、鄺、榜、牓、螃、蒡 ……', 8, FADE)
+    txt(d, 300, 352, '二十三戶；蕩與曭各十二，莽十次之', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　蕩第三十七')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15, 79: sc_zhen16, 80: sc_zhun17, 81: sc_wen18, 82: sc_yin19, 83: sc_ruan20, 84: sc_hun21, 85: sc_hen22, 86: sc_han23, 87: sc_huan24, 88: sc_shan25, 89: sc_chan26, 90: sc_xian27, 91: sc_mian28, 92: sc_xiao29, 93: sc_xiao30, 94: sc_qiao31, 95: sc_hao32, 96: sc_ge33, 97: sc_guo34, 98: sc_ma35, 99: sc_yang36, 100: sc_dang37}
 
 
 def build(n):
