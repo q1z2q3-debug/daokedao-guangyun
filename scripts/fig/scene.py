@@ -1028,7 +1028,29 @@ def sc_xian1(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1}
+def sc_xiao3(d):
+    """038 蕭第三（下平）：八户，堯・鄡各五。"""
+    txt(d, 300, 26, '廣韻卷二　蕭第三（下平）　宵同用　一韻八小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(1, '蕭'), (2, '貂'), (2, '迢'), (2, '驍'), (3, '聊'), (5, '堯'), (2, '膮'), (1, '幺'), (5, '鄡')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 158 + col * 96, 140 + row * 106
+        r = 30 + c * 12
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('堯', '鄡') else FADE, width=1)
+        txt(d, cx, cy, lab, 11, ZHE)
+    txt(d, 572, 120, '堯 5、鄡 5', 10, ZHE, anchor='lm')
+    txt(d, 572, 146, '聊 3', 9, FADE, anchor='lm')
+    txt(d, 572, 172, '餘戶皆二字', 9, FADE, anchor='lm')
+    txt(d, 572, 202, '八戶，收字極少', 9, INK, anchor='lm')
+    txt(d, 572, 228, '四等韻', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '蕭（蘇彫切）、貂、迢、驍、聊、堯、膮、幺、鄡', 9, FADE)
+    txt(d, 300, 354, '八戶；堯、鄡各五字並列為最大', 11, INK)
+    caption(d, 692, 48, '廣韻卷二　蕭第三')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3}
 
 
 def build(n):
