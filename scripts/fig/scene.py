@@ -876,7 +876,32 @@ def sc_hen(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen}
+def sc_han(d):
+    """032 寒第二十五：十二户，干十六、坛十五为大。"""
+    txt(d, 300, 26, '廣韻卷一　寒第二十五　桓同用　一韻十二小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(3, '寒'), (6, '單'), (5, '安'), (3, '難'), (3, '餐'), (10, '灘'),
+            (15, '壇'), (7, '殘'), (16, '干'), (12, '蘭'), (7, '看'), (2, '頇')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 148 + col * 96, 120 + row * 58
+        r = 4 + math.sqrt(c) * 3.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('干', '壇') else FADE, width=1)
+        if lab:
+            txt(d, cx, cy, lab, 9, ZHE, True)
+    txt(d, 572, 110, '干 16、壇 15', 10, ZHE, anchor='lm')
+    txt(d, 572, 136, '蘭 12、灘 10', 9, FADE, anchor='lm')
+    txt(d, 572, 162, '殘 7、看 7、單 6', 9, FADE, anchor='lm')
+    txt(d, 572, 192, '開口一等', 9, INK, anchor='lm')
+    txt(d, 572, 220, '字多水、土、草、', 9, FADE, anchor='lm')
+    txt(d, 572, 242, '視聽之屬', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '寒、單、安、難、餐、灘、壇、殘、干、蘭、看、頇', 9, FADE)
+    txt(d, 300, 354, '十二戶；干十六最大，寒戶僅三字', 11, INK)
+    caption(d, 692, 48, '廣韻卷一　寒第二十五')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han}
 
 
 def build(n):
