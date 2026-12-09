@@ -274,7 +274,28 @@ def sc_jingwei(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei}
+def sc_dong(d):
+    """008 東第一：一韵之格，三十四小韵各为户。"""
+    txt(d, 300, 26, '廣韻卷一　東第一　獨用　一韻三十四小韻', 13, FADE)
+    box(d, 96, 78, 630, 306, w=1.4)
+    # 34 圆，6 列 6 行，半径按字数开方
+    counts = [17, 45, 4, 7, 15, 3, 4, 9, 9, 6, 4, 2, 6, 7, 3, 7, 7, 8,
+              7, 6, 14, 13, 27, 27, 22, 5, 8, 15, 9, 21, 10, 6, 1, 3]
+    labs = {0: '東', 1: '同', 22: '蒙', 23: '籠', 24: '洪', 29: '葼'}
+    for i, c in enumerate(counts):
+        col, row = i % 6, i // 6
+        cx, cy = 130 + col * 88, 108 + row * 36
+        r = 4 + math.sqrt(c) * 2.6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 11, ZHE, True)
+    txt(d, 300, 330, '圓之大小，即小韻收字之數：同 45、蒙 27、籠 27、洪 22、葼 21', 12, FADE)
+    txt(d, 300, 356, '一韻之內，聲同者聚為一戶；戶有大小，格無大小', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　東第一')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong}
 
 
 def build(n):
