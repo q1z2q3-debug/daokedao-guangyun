@@ -527,7 +527,32 @@ def sc_yu2(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2}
+def sc_mu(d):
+    """018 模第十一：十八户，胡三十与徒三十一为双巨户。"""
+    txt(d, 300, 26, '廣韻卷一　模第十一　獨用　一韻十八小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    counts = [4, 10, 30, 3, 31, 3, 3, 4, 4, 5, 4, 4, 5, 13, 3, 6, 3, 12]
+    labs = {2: '胡', 4: '徒'}
+    for i, c in enumerate(counts):
+        col, row = i % 5, i // 5
+        cx, cy = 140 + col * 82, 122 + row * 52
+        r = 5 + math.sqrt(c) * 3.4
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 10, ZHE, True)
+    txt(d, 500, 108, '胡 30、徒 31', 12, ZHE)
+    txt(d, 500, 136, '兩戶幾占全韻之半', 10, FADE)
+    txt(d, 500, 172, '模 4、酺 10、逋 13、麤 6', 10, FADE)
+    txt(d, 500, 198, '其餘多一二字', 10, FADE)
+    txt(d, 500, 232, '合口一等', 10, INK)
+    txt(d, 500, 258, '無介音，字多俗用', 10, FADE)
+    txt(d, 300, 326, '模、酺、胡、孤、徒、奴、呼、吾、租、盧、蘇、徂、烏、逋、枯、麤、㻌、都', 10, FADE)
+    txt(d, 300, 354, '十八戶；胡徒二戶獨盛，俗語之名多在此', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　模第十一')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu}
 
 
 def build(n):
