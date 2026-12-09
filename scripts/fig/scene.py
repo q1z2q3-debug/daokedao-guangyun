@@ -406,7 +406,33 @@ def sc_zhi(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi}
+def sc_zhi2(d):
+    """013 脂第六：六十二户，与之同用。"""
+    txt(d, 300, 26, '廣韻卷一　脂第六　之同用　一韻六十二小韻', 13, FADE)
+    box(d, 80, 84, 470, 296, w=1.4)
+    for i in range(62):
+        col, row = i % 8, i // 8
+        cx, cy = 106 + col * 46, 102 + row * 26
+        big = 3 if i in (0, 1, 2) else 0
+        r = 4 + big
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)],
+                  outline=INK if i in (0, 1, 2) else FADE, width=1)
+    txt(d, 106, 98, '脂', 8, ZHE, True)
+    # 两韵桥：脂—之
+    for (x, lab) in ((530, '脂'), (628, '之')):
+        box(d, x - 30, 112, x + 30, 174, w=1.0, col=FADE)
+        txt(d, x, 143, lab, 15, INK, True)
+    ink(d, [(560, 143), (598, 143)], w=1.2, col=ZHE)
+    txt(d, 579, 108, '同用', 9, ZHE)
+    txt(d, 579, 200, '脂與之通押', 10, FADE)
+    txt(d, 579, 226, '支亦在其中', 10, FADE)
+    txt(d, 300, 330, '脂、姨、師、毗、咨、飢、鴟、茨、尼、墀、私、尸、伊、梨、葵、龜 ……', 12, FADE)
+    txt(d, 300, 356, '六十二戶；脂凝而支分，兩韻並列而音相近', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　脂第六')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2}
 
 
 def build(n):
