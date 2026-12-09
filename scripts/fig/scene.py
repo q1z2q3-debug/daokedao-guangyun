@@ -2405,26 +2405,26 @@ def sc_hao32(d):
 
 
 def sc_ge33(d):
-    """096 哿第三十三（上聲）：三十一户、一百六十五字，果同用。"""
-    txt(d, 300, 26, '廣韻卷三　哿第三十三（上聲）　果同用　一韻三十一小韻', 13, FADE)
-    data = [4, 3, 5, 3, 9, 5, 1, 9, 6, 2, 5, 4, 7, 11, 15, 12, 14, 9, 3, 2, 2, 9, 3, 2, 4, 7, 2, 3, 1, 2, 1]
-    labs = {0: '哿', 13: '左', 14: '埵', 15: '鎖', 4: '爹'}
+    """096 哿第三十三（上聲）：十四户、六十六字，果同用。"""
+    txt(d, 300, 26, '廣韻卷三　哿第三十三（上聲）　果同用　一韻十四小韻', 13, FADE)
+    data = [4, 3, 5, 3, 9, 5, 1, 9, 6, 2, 5, 4, 7, 3]
+    labs = {0: '哿', 4: '爹', 5: '我', 11: '可', 13: '左'}
     box(d, 96, 86, 452, 290, w=1.4)
     for i, c in enumerate(data):
-        col, row = i % 6, i // 6
-        cx, cy = 120 + col * 52, 104 + row * 32
-        r = 3.6 + math.sqrt(c) * 2.0
+        col, row = i % 4, i // 4
+        cx, cy = 132 + col * 76, 108 + row * 50
+        r = 8.0 + math.sqrt(c) * 3.8
         d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
         if i in labs:
-            txt(d, cx, cy + 1, labs[i], 8, ZHE, True)
-    txt(d, 572, 108, '埵 15、墮 14', 10, ZHE, anchor='lm')
-    txt(d, 572, 134, '鎖 12、左 11', 9, FADE, anchor='lm')
-    txt(d, 572, 160, '爹 9、㰁 9、裸 9、妥 9', 9, FADE, anchor='lm')
-    txt(d, 572, 190, '三十一戶，一百六十五字', 9, INK, anchor='lm')
-    txt(d, 572, 220, '叵、禍間底本脫〇', 9, ZHE, anchor='lm')
-    txt(d, 572, 246, '若分則三十二戶', 9, FADE, anchor='lm')
-    txt(d, 300, 322, '哿、瑳、嚲、縒、爹、我、袉、㰁、橠、荷、㰤、可、砢、左、埵、鎖、墮、妥 ……', 8, FADE)
-    txt(d, 300, 352, '三十一戶；埵十五為最大，墮十四次之', 11, INK)
+            txt(d, cx, cy + 1, labs[i], 11, ZHE, True)
+    txt(d, 572, 108, '㰁 9、爹 9', 10, ZHE, anchor='lm')
+    txt(d, 572, 134, '砢 7、橠 6', 9, FADE, anchor='lm')
+    txt(d, 572, 160, '嚲 5、我 5、㰤 5', 9, FADE, anchor='lm')
+    txt(d, 572, 190, '十四戶，六十六字', 9, INK, anchor='lm')
+    txt(d, 572, 220, '哿戶止四字', 9, ZHE, anchor='lm')
+    txt(d, 572, 246, '多云口語之字', 9, FADE, anchor='lm')
+    txt(d, 300, 322, '哿、瑳、嚲、縒、爹、我、袉、㰁、橠、荷、㰤、可、砢、左', 8, FADE)
+    txt(d, 300, 352, '十四戶；㰁、爹各九字並列最大', 11, INK)
     caption(d, 692, 48, '廣韻卷三　哿第三十三')
     seal(d, 690, 330)
 
