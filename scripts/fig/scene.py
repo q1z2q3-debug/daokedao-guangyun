@@ -1643,7 +1643,74 @@ def sc_fan29(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29}
+def sc_dong1(d):
+    """064 董第一（上聲）：十四户。"""
+    txt(d, 300, 26, '廣韻卷三　董第一（上聲）　獨用　一韻十四小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(7, '董'), (7, '蠓'), (2, '孔'), (3, '檧'), (4, '侗'), (15, '緫'), (5, '澒'),
+            (9, '蓊'), (1, '○'), (4, '琫'), (9, '曨'), (2, '嗊'), (9, '動'), (3, '菶')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 138 + col * 86, 118 + row * 46
+        r = 8 + math.sqrt(c) * 4.5
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('董',) else FADE, width=1)
+        txt(d, cx, cy, lab, 9, ZHE)
+    txt(d, 572, 130, '董 7、蠓 7、緫 15', 10, ZHE, anchor='lm')
+    txt(d, 572, 156, '澒 5、蓊 9、動 9', 9, FADE, anchor='lm')
+    txt(d, 572, 180, '曨 9、琫 4、侗 4', 9, FADE, anchor='lm')
+    txt(d, 572, 208, '十四戶，約八十餘字', 9, INK, anchor='lm')
+    txt(d, 572, 234, '上聲第一韻', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '董、蠓、孔、檧、侗、緫、澒、蓊、琫、曨、嗊、動、菶', 9, FADE)
+    txt(d, 300, 352, '十四戶；緫戶十五字為最大，戶多而字疏', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　董第一')
+    seal(d, 690, 330)
+
+
+def sc_zhong2(d):
+    """065 腫第二（上聲）：二十二户。"""
+    txt(d, 300, 26, '廣韻卷三　腫第二（上聲）　獨用　一韻二十二小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(6, '腫'), (3, '寵'), (3, '隴'), (3, '擁'), (12, '宂'), (4, '重'), (2, '冢'),
+            (2, '奉'), (1, '捧'), (15, '勇'), (3, '恐'), (3, '尰'), (18, '拱'), (10, '悚'),
+            (3, '洶'), (2, '覂'), (1, '湩'), (2, '㲊'), (1, '䅃'), (2, '喠'), (2, '幒'), (1, '䙕')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 5, i // 5
+        cx, cy = 130 + col * 70, 112 + row * 38
+        r = 6 + math.sqrt(c) * 3.2
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('腫',) else FADE, width=1)
+        txt(d, cx, cy, lab, 8, ZHE)
+    txt(d, 572, 130, '拱 18、勇 15、宂 12', 10, ZHE, anchor='lm')
+    txt(d, 572, 156, '悚 10、腫 6、重 4', 9, FADE, anchor='lm')
+    txt(d, 572, 182, '二十二戶，百餘字', 9, INK, anchor='lm')
+    txt(d, 572, 208, '獨用，不與他韻通', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '腫、寵、隴、擁、宂、重、冢、奉、捧、勇、恐、尰、拱、悚', 9, FADE)
+    txt(d, 300, 352, '二十二戶；拱戶十八字為最大，宂、勇次之', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　腫第二')
+    seal(d, 690, 330)
+
+
+def sc_jiang3(d):
+    """066 講第三（上聲）：七户。"""
+    txt(d, 300, 26, '廣韻卷三　講第三（上聲）　獨用　一韻七小韻', 13, FADE)
+    box(d, 96, 86, 452, 290, w=1.4)
+    data = [(4, '講'), (8, '㭋'), (1, '慃'), (2, '缺'), (2, '項'), (1, '菶'), (2, '傋')]
+    for i, (c, lab) in enumerate(data):
+        col, row = i % 4, i // 4
+        cx, cy = 146 + col * 88, 150 + row * 100
+        r = 12 + math.sqrt(c) * 6
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if lab in ('講',) else FADE, width=1)
+        txt(d, cx, cy, lab, 10, ZHE)
+    txt(d, 572, 140, '㭋 8、講 4', 10, ZHE, anchor='lm')
+    txt(d, 572, 166, '項 2、傋 2', 9, FADE, anchor='lm')
+    txt(d, 572, 192, '七戶，二十字', 9, INK, anchor='lm')
+    txt(d, 572, 218, '二等，江之上聲', 9, FADE, anchor='lm')
+    txt(d, 300, 326, '講、港、傋、耩、㭋、棒、棓、蚌、項、缿', 9, FADE)
+    txt(d, 300, 352, '七戶；全韻二十字，與江韻同其窄', 11, INK)
+    caption(d, 692, 48, '廣韻卷三　講第三')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3}
 
 
 def build(n):
