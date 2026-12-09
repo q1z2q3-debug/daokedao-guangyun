@@ -220,7 +220,27 @@ def f8():
     return s
 
 
-FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7, 8: f8}
+def f9():
+    """009 同用：两格一桥，界宽而音不并。"""
+    s, _ = title_block('廣韻卷一　冬與鍾')
+    s += [R(130, 112, 150, 96, 1.6), T(205, 148, '冬', 20, INK, 'middle', True), T(205, 172, '都宗切', 9, FADE, 'middle')]
+    s += [R(400, 112, 150, 96, 1.6), T(475, 148, '鍾', 20, INK, 'middle', True), T(475, 172, '職容切', 9, FADE, 'middle')]
+    s += ['<path d="M282,160 C330,142 362,142 398,160" fill="none" stroke="%s" stroke-width="2"/>' % ZHE]
+    s += [T(340, 130, '同用', 12, ZHE, 'middle', True)]
+    s += [T(340, 186, '押韻之許可', 9, FADE, 'middle')]
+    s += [T(205, 234, '冬・彤・賨・農　十戶', 10, FADE, 'middle')]
+    s += [T(475, 234, '鍾・龍・舂・松　十八戶', 10, FADE, 'middle')]
+    # 東冬不同用：虚线隔
+    s += [R(130, 268, 150, 40, 0.8, FADE), R(400, 268, 150, 40, 0.8, FADE)]
+    s += [T(205, 292, '東', 14, FADE, 'middle'), T(475, 292, '冬', 14, FADE, 'middle')]
+    s += ['<path d="M300,288 l14,-14 M300,274 l14,14" stroke="%s" stroke-width="1.2"/>' % ZHE]
+    s += [T(624, 292, '不同用', 10, ZHE, 'middle')]
+    s += concl(344, '同用者，界之寬，非音之合也')
+    s += [seal()]
+    return s
+
+
+FIGS = {1: f1, 2: f2, 3: f3, 4: f4, 5: f5, 6: f6, 7: f7, 8: f8, 9: f9}
 
 
 def build(n):

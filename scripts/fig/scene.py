@@ -295,7 +295,36 @@ def sc_dong(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong}
+def sc_dong2(d):
+    """009 冬第二：一格十户，与鍾同用。"""
+    txt(d, 300, 26, '廣韻卷一　冬第二　鍾同用　一韻十小韻', 13, FADE)
+    box(d, 78, 80, 470, 300, w=1.4)
+    counts = [7, 22, 11, 12, 2, 4, 3, 2, 2, 1]
+    labs = {0: '冬', 1: '彤', 2: '賨', 3: '農'}
+    for i, c in enumerate(counts):
+        col, row = i % 5, i // 5
+        cx, cy = 116 + col * 82, 120 + row * 74
+        r = 4 + math.sqrt(c) * 4.0
+        d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK if i in labs else FADE, width=1)
+        if i in labs:
+            txt(d, cx, cy, labs[i], 12, ZHE, True)
+    # 鍾格（示意，右侧偏小）
+    box(d, 512, 108, 620, 272, w=1.2, col=FADE)
+    txt(d, 566, 128, '鍾', 14, INK, True)
+    for k in range(3):
+        cx, cy = 540 + k * 30, 180
+        d.ellipse([P(cx - 16, cy - 16), P(cx + 16, cy + 16)], outline=FADE, width=1)
+    # 桥
+    ink(d, [(474, 190), (508, 190)], w=1.6, col=ZHE)
+    txt(d, 491, 176, '同用', 11, ZHE)
+    txt(d, 566, 250, '一格一界，此界可通', 10, FADE)
+    txt(d, 300, 330, '冬 7、彤 22、賨 11、農 12、攻 2、䃔 4、䃧 3、宗 2、鬆 2、炵 1', 12, FADE)
+    txt(d, 300, 356, '收六十六字；同用者，押韻之許可，非音之相同', 12, INK)
+    caption(d, 692, 48, '廣韻卷一　冬第二')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2}
 
 
 def build(n):
