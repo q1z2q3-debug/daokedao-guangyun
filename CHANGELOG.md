@@ -1,3 +1,10 @@
+## v8.42.1　首出 APK（安卓离线阅读器 v8.42.0）
+
+- 首包：`dist/daokedao-guangyun-v8.42.0.apk`，32.8 MB，versionCode 42000，`com.runze.daokedaoguangyun`，label「道可道之广韵」，图标「韻」（朱双圈＋潤澤印）。
+- 正式签名 `runze-release`（证书 SHA-256 `ab46bead…`），v1/v2/v3 全开；zipalign 4 通过。
+- 内容：212 课全离线、212 页 assets/k、两档 woff2（字集 10617）、无 uses-permission、无占位符残留。
+- 挂 `docs/dl/`，首页下载块由 `apk_block()` 生成。
+
 ## v8.42.0　212 乏第三十四（入聲·與業同用）　全書二百六韻收束
 
 - 新增 212 乏韵：六户十二字，全书最小之韵，亦全书末韵；乏三、䎎三、法·猲各二、□·□各一。
