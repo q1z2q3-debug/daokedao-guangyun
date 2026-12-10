@@ -3,8 +3,8 @@
   "out": "daokedao-guangyun",
   "package": "com.runze.daokedaoguangyun",
   "app_name": "道可道之广韵",
-  "version_code": 42000,
-  "version_name": "8.42.0",
+  "version_code": 42100,
+  "version_name": "8.42.1",
   "docs": "docs",
   "entry": "index.html",
   "copy_files": [
