@@ -5357,7 +5357,36 @@ def sc_he190(d):
     seal(d, 690, 330)
 
 
-SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15, 79: sc_zhen16, 80: sc_zhun17, 81: sc_wen18, 82: sc_yin19, 83: sc_ruan20, 84: sc_hun21, 85: sc_hen22, 86: sc_han23, 87: sc_huan24, 88: sc_shan25, 89: sc_chan26, 90: sc_xian27, 91: sc_mian28, 92: sc_xiao29, 93: sc_xiao30, 94: sc_qiao31, 95: sc_hao32, 96: sc_ge33, 97: sc_guo34, 98: sc_ma35, 99: sc_yang36, 100: sc_dang37, 101: sc_geng38, 102: sc_geng39, 103: sc_jing40, 104: sc_jiong41, 105: sc_zheng42, 106: sc_deng43, 107: sc_you44, 108: sc_hou45, 109: sc_you46, 110: sc_you47, 111: sc_gan48, 112: sc_gan49, 113: sc_yan50, 114: sc_tian51, 115: sc_yan52, 116: sc_xian53, 117: sc_kan54, 118: sc_fan55, 119: sc_song1, 120: sc_song2, 121: sc_yong3, 122: sc_jiang4, 123: sc_zhi5, 124: sc_zhi6, 125: sc_zhi7, 126: sc_wei8, 127: sc_yu9, 128: sc_yu10, 129: sc_mu11, 130: sc_ji12, 131: sc_ji13, 132: sc_tai14, 133: sc_gua15, 134: sc_guai16, 135: sc_kuai17, 136: sc_dui18, 137: sc_dai19, 138: sc_fei20, 139: sc_zhen21, 140: sc_zhun22, 141: sc_wen23, 142: sc_xin24, 143: sc_yuan25, 144: sc_hun26, 145: sc_hen27, 146: sc_han28, 147: sc_huan29, 148: sc_jian30, 149: sc_jian31, 150: sc_xian32, 151: sc_xian33, 152: sc_xiao34, 153: sc_xiao35, 154: sc_xiao36, 155: sc_hao37, 156: sc_ge38, 157: sc_guo39, 158: sc_ma40, 159: sc_yang41, 160: sc_dang42, 161: sc_ying43, 162: sc_zheng44, 163: sc_jing45, 164: sc_jing46, 165: sc_zheng47, 166: sc_deng48, 167: sc_you49, 168: sc_hou50, 169: sc_you51, 170: sc_qin52, 171: sc_kan53, 172: sc_kan54, 173: sc_yan55, 174: sc_tian56, 175: sc_yan57, 176: sc_xian58, 177: sc_jian59, 178: sc_fan60, 179: sc_wu179, 180: sc_wo180, 181: sc_zhu181, 182: sc_jue182, 183: sc_zhi183, 184: sc_shu184, 185: sc_zhi185, 186: sc_wu186, 187: sc_qi187, 188: sc_yue188, 189: sc_mo189, 190: sc_he190}
+def sc_mo191(d):
+    """191 末第十三（入聲·與曷同用）：十八户百七十字。"""
+    txt(d, 300, 26, '廣韻卷五　末第十三（入聲）　與曷同用　十八戶　百七十字', 13, FADE)
+    data = [27,1,1,16,6,21,6,8,8,8,9,3,13,5,5,8,2,25]
+    heads = ['末','枂','柮','撥','□','括','闊','活','奪','豁','斡','繓','鏺','侻','捋','掇','撮','跋']
+    labs = {0:'末', 3:'撥', 5:'括', 17:'跋'}
+    box(d, 96, 86, 452, 290, w=1.4)
+    for i, c in enumerate(data):
+        col, row = i % 6, i // 6
+        cx, cy = 122 + col * 60, 108 + row * 56
+        r = int(10 + math.sqrt(c) * 0.9)
+        d.ellipse([P(int(cx - r), int(cy - r)), P(int(cx + r), int(cy + r))],
+                  outline=ZHE if i in labs else INK, width=1)
+        txt(d, cx, cy + 1, heads[i], 7, ZHE if i in labs else INK)
+    txt(d, 572, 96, '十八戶　百七十字', 9, ZHE, anchor='lm')
+    txt(d, 572, 120, '末二十七　跋二十五', 8, INK, anchor='lm')
+    txt(d, 572, 144, '括二十一　撥十六　鏺十三', 8, INK, anchor='lm')
+    txt(d, 572, 168, '末：木上也　無也　弱也', 9, ZHE, anchor='lm')
+    txt(d, 572, 192, '撥：理也 絶也 除也', 9, INK, anchor='lm')
+    txt(d, 572, 216, '撮：四圭為撮', 9, INK, anchor='lm')
+    txt(d, 572, 240, '妭：所居天不雨', 9, FADE, anchor='lm')
+    txt(d, 572, 264, '胈：禹腓無胈', 9, FADE, anchor='lm')
+    txt(d, 300, 306, '末枂柮撥□括闊活奪豁斡繓鏺侻捋掇撮跋　十八戶', 8, FADE)
+    txt(d, 300, 330, '百七十字　末二十七為最大', 9, FADE)
+    txt(d, 300, 358, '末者，木上也', 11, INK)
+    caption(d, 692, 46, '廣韻卷五　末第十三')
+    seal(d, 690, 330)
+
+
+SCENES = {1: sc_qie, 2: sc_ershiba, 3: sc_jium, 4: sc_wushi, 5: sc_liushi, 6: sc_sanse, 7: sc_jingwei, 8: sc_dong, 9: sc_dong2, 10: sc_zhong, 11: sc_jiang, 12: sc_zhi, 13: sc_zhi2, 14: sc_zhi3, 15: sc_wei, 16: sc_yu, 17: sc_yu2, 18: sc_mu, 19: sc_qi, 20: sc_jia, 21: sc_jie, 22: sc_hui, 23: sc_hai, 24: sc_zhen, 25: sc_zhun, 26: sc_zhen19, 27: sc_wen, 28: sc_xin, 29: sc_yuan, 30: sc_hun, 31: sc_hen, 32: sc_han, 33: sc_huan, 34: sc_shan27, 35: sc_shan28, 36: sc_xian2, 37: sc_xian1, 38: sc_xiao3, 39: sc_xiao4, 40: sc_yao5, 41: sc_hao6, 42: sc_ge7, 43: sc_ge8, 44: sc_ma9, 45: sc_yang10, 46: sc_tang11, 47: sc_geng12, 48: sc_qing13, 49: sc_qing15, 50: sc_zheng16, 51: sc_deng17, 52: sc_you18, 53: sc_hou19, 54: sc_you20, 55: sc_qin21, 56: sc_tan22, 57: sc_tan23, 58: sc_yan24, 59: sc_tian25, 60: sc_xian26, 61: sc_xian27, 62: sc_yan28, 63: sc_fan29, 64: sc_dong1, 65: sc_zhong2, 66: sc_jiang3, 67: sc_zhi4, 68: sc_zhi5, 69: sc_zhi6, 70: sc_wei7, 71: sc_yu8, 72: sc_yu9, 73: sc_lao10, 74: sc_ji11, 75: sc_xie12, 76: sc_hai13, 77: sc_hui14, 78: sc_hai15, 79: sc_zhen16, 80: sc_zhun17, 81: sc_wen18, 82: sc_yin19, 83: sc_ruan20, 84: sc_hun21, 85: sc_hen22, 86: sc_han23, 87: sc_huan24, 88: sc_shan25, 89: sc_chan26, 90: sc_xian27, 91: sc_mian28, 92: sc_xiao29, 93: sc_xiao30, 94: sc_qiao31, 95: sc_hao32, 96: sc_ge33, 97: sc_guo34, 98: sc_ma35, 99: sc_yang36, 100: sc_dang37, 101: sc_geng38, 102: sc_geng39, 103: sc_jing40, 104: sc_jiong41, 105: sc_zheng42, 106: sc_deng43, 107: sc_you44, 108: sc_hou45, 109: sc_you46, 110: sc_you47, 111: sc_gan48, 112: sc_gan49, 113: sc_yan50, 114: sc_tian51, 115: sc_yan52, 116: sc_xian53, 117: sc_kan54, 118: sc_fan55, 119: sc_song1, 120: sc_song2, 121: sc_yong3, 122: sc_jiang4, 123: sc_zhi5, 124: sc_zhi6, 125: sc_zhi7, 126: sc_wei8, 127: sc_yu9, 128: sc_yu10, 129: sc_mu11, 130: sc_ji12, 131: sc_ji13, 132: sc_tai14, 133: sc_gua15, 134: sc_guai16, 135: sc_kuai17, 136: sc_dui18, 137: sc_dai19, 138: sc_fei20, 139: sc_zhen21, 140: sc_zhun22, 141: sc_wen23, 142: sc_xin24, 143: sc_yuan25, 144: sc_hun26, 145: sc_hen27, 146: sc_han28, 147: sc_huan29, 148: sc_jian30, 149: sc_jian31, 150: sc_xian32, 151: sc_xian33, 152: sc_xiao34, 153: sc_xiao35, 154: sc_xiao36, 155: sc_hao37, 156: sc_ge38, 157: sc_guo39, 158: sc_ma40, 159: sc_yang41, 160: sc_dang42, 161: sc_ying43, 162: sc_zheng44, 163: sc_jing45, 164: sc_jing46, 165: sc_zheng47, 166: sc_deng48, 167: sc_you49, 168: sc_hou50, 169: sc_you51, 170: sc_qin52, 171: sc_kan53, 172: sc_kan54, 173: sc_yan55, 174: sc_tian56, 175: sc_yan57, 176: sc_xian58, 177: sc_jian59, 178: sc_fan60, 179: sc_wu179, 180: sc_wo180, 181: sc_zhu181, 182: sc_jue182, 183: sc_zhi183, 184: sc_shu184, 185: sc_zhi185, 186: sc_wu186, 187: sc_qi187, 188: sc_yue188, 189: sc_mo189, 190: sc_he190, 191: sc_mo191}
 
 
 def build(n):
